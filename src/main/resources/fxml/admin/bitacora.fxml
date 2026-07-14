@@ -1,0 +1,106 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.*?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.text.*?>
+
+<VBox style="-fx-background-color: #a94fff;" xmlns="http://javafx.com/javafx/17.0.12" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.pos.puntoventaocr.controllers.BitacoraController">
+   <children>
+      <!-- Título -->
+      <HBox alignment="CENTER_LEFT" style="-fx-background-color: #a94fff; -fx-padding: 15;">
+         <children>
+            <Label style="-fx-font-size: 20px; -fx-font-weight: bold;" text="Bitácora de Acciones del Sistema" textFill="WHITE">
+               <font>
+                  <Font name="System Bold Italic" size="13.0" />
+               </font></Label>
+         </children>
+      </HBox>
+
+      <!-- Filtros -->
+      <ToolBar style="-fx-background-color: #a545ff;">
+         <items>
+            <Label text="Desde:" textFill="WHITE">
+               <font>
+                  <Font name="System Bold Italic" size="13.0" />
+               </font></Label>
+            <DatePicker fx:id="dpFechaInicio" style="-fx-background-color: #f1e3ff;" />
+            <Label text="Hasta:" textFill="WHITE">
+               <font>
+                  <Font name="System Bold Italic" size="13.0" />
+               </font></Label>
+            <DatePicker fx:id="dpFechaFin" style="-fx-background-color: #f1e3ff;" />
+            <Label text="Usuario:" textFill="WHITE">
+               <font>
+                  <Font name="System Bold Italic" size="13.0" />
+               </font></Label>
+            <TextField fx:id="txtUsuario" prefWidth="120.0" promptText="Nombre usuario" style="-fx-background-color: #f1e3ff;" />
+            <Label text="Módulo:" textFill="WHITE">
+               <font>
+                  <Font name="System Bold Italic" size="13.0" />
+               </font></Label>
+            <ComboBox fx:id="cmbModulo" prefWidth="120.0" style="-fx-background-color: #f1e3ff;" />
+            <Label text="Acción:" textFill="WHITE">
+               <font>
+                  <Font name="System Bold Italic" size="13.0" />
+               </font></Label>
+            <ComboBox fx:id="cmbAccion" prefWidth="150.0" style="-fx-background-color: #f1e3ff;" />
+            <Button fx:id="btnFiltrar" onAction="#filtrarRegistros" style="-fx-background-color: #f1e3ff;" text="Filtrar" textFill="#220065" />
+            <Button fx:id="btnLimpiar" onAction="#limpiarFiltros" style="-fx-background-color: #f1e3ff;" text="Limpiar" textFill="#220065" />
+            <Button fx:id="btnExportar" onAction="#exportarRegistros" style="-fx-background-color: #f1e3ff;" text="Exportar" textFill="#220065" />
+         </items>
+         <VBox.margin>
+            <Insets right="25.0" />
+         </VBox.margin>
+      </ToolBar>
+
+      <!-- Contenido principal -->
+      <SplitPane dividerPositions="0.7" VBox.vgrow="ALWAYS">
+         <items>
+            <!-- Tabla de bitácora -->
+            <VBox>
+               <children>
+                  <HBox alignment="CENTER_LEFT" spacing="10" style="-fx-padding: 10; -fx-background-color: #a545ff;">
+                     <children>
+                        <Label fx:id="lblTotalRegistros" text="Total registros: 0" textFill="WHITE">
+                           <font>
+                              <Font name="System Bold Italic" size="13.0" />
+                           </font></Label>
+                        <Region HBox.hgrow="ALWAYS" />
+                        <Label fx:id="lblEstado" text="Listo" textFill="WHITE">
+                           <font>
+                              <Font name="System Bold Italic" size="13.0" />
+                           </font></Label>
+                     </children>
+                  </HBox>
+
+                  <TableView fx:id="tablaBitacora" VBox.vgrow="ALWAYS">
+                     <columns>
+                        <TableColumn fx:id="colId" prefWidth="50.0" text="ID" />
+                        <TableColumn fx:id="colFecha" prefWidth="150.0" text="Fecha/Hora" />
+                        <TableColumn fx:id="colUsuario" prefWidth="120.0" text="Usuario" />
+                        <TableColumn fx:id="colAccion" prefWidth="100.0" text="Acción" />
+                        <TableColumn fx:id="colModulo" prefWidth="100.0" text="Módulo" />
+                        <TableColumn fx:id="colIP" prefWidth="120.0" text="Dirección IP" />
+                     </columns>
+                  </TableView>
+               </children>
+            </VBox>
+
+            <!-- Panel de detalles -->
+            <VBox spacing="10" style="-fx-padding: 10; -fx-background-color: #a545ff;">
+               <children>
+                  <Label style="-fx-font-weight: bold;" text="Detalles del Registro" textFill="WHITE" />
+                  <TextArea fx:id="txtDetalles" editable="false" prefRowCount="10" style="-fx-alignment: center;" wrapText="true">
+                     <VBox.margin>
+                        <Insets right="20.0" />
+                     </VBox.margin></TextArea>
+               </children>
+            </VBox>
+         </items>
+      </SplitPane>
+   </children>
+   <padding>
+      <Insets bottom="10.0" left="10.0" right="10.0" top="10.0" />
+   </padding>
+</VBox>

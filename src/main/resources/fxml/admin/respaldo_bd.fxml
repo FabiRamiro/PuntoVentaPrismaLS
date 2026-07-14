@@ -1,0 +1,106 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.text.*?>
+
+<VBox prefHeight="700.0" prefWidth="1000.0" xmlns="http://javafx.com/javafx/17.0.12" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.pos.puntoventaocr.controllers.RespaldoBDController">
+   <children>
+      <!-- Título -->
+      <HBox alignment="CENTER_LEFT" prefHeight="60.0" style="-fx-background-color: #a94fff; -fx-padding: 15;">
+         <children>
+            <Label style="-fx-font-size: 20px; -fx-font-weight: bold;" text="Respaldo y Restauración de Base de Datos" textFill="WHITE">
+               <font>
+                  <Font name="System Bold Italic" size="13.0" />
+               </font></Label>
+         </children>
+      </HBox>
+
+      <!-- Contenido principal con pestañas -->
+      <TabPane style="-fx-padding: 15; -fx-background-color: #a94fff;" VBox.vgrow="ALWAYS">
+         <tabs>
+            <!-- Pestaña de Respaldo -->
+            <Tab closable="false" text="Crear Respaldo">
+               <content>
+                  <VBox spacing="15.0">
+                     <children>
+                        <!-- Estado actual -->
+                        <VBox spacing="10.0" style="-fx-padding: 15; -fx-background-color: #a94fff; -fx-border-color: #dee2e6; -fx-border-radius: 5;">
+                           <children>
+                              <Label fx:id="lblEstado" text="Listo para crear respaldo" textFill="WHITE">
+                                 <font>
+                                    <Font name="System Bold Italic" size="13.0" />
+                                 </font></Label>
+                              <ProgressBar fx:id="progressBar" prefWidth="500.0" visible="false" />
+                           </children>
+                        </VBox>
+
+                        <!-- Configuración de respaldo -->
+                        <HBox spacing="20.0">
+                           <children>
+                              <VBox spacing="15.0" HBox.hgrow="ALWAYS">
+                                 <children>
+                                    <Label text="Configuración del Respaldo" textFill="WHITE">
+                                       <font>
+                                          <Font name="System Bold Italic" size="14.0" />
+                                       </font></Label>
+
+                                    <VBox spacing="10.0">
+                                       <children>
+                                          <VBox spacing="5.0">
+                                             <children>
+                                                <Label text="Ruta de Destino:" textFill="WHITE">
+                                                   <font>
+                                                      <Font name="System Italic" size="13.0" />
+                                                   </font></Label>
+                                                <HBox spacing="10.0">
+                                                   <children>
+                                                      <TextField fx:id="txtRutaRespaldo" editable="false" HBox.hgrow="ALWAYS" />
+                                                      <Button fx:id="btnSeleccionarRuta" onAction="#seleccionarRutaRespaldo" style="-fx-background-color: #8812ff; -fx-text-fill: white;" text="Examinar" />
+                                                   </children>
+                                                </HBox>
+                                             </children>
+                                          </VBox>
+
+                                          <VBox spacing="8.0">
+                                             <children>
+                                                <Label text="Opciones:" textFill="WHITE">
+                                                   <font>
+                                                      <Font name="System Italic" size="13.0" />
+                                                   </font></Label>
+                                                <CheckBox fx:id="chkIncluirDatos" selected="true" text="Incluir datos de las tablas" textFill="WHITE">
+                                                   <font>
+                                                      <Font name="System Italic" size="13.0" />
+                                                   </font></CheckBox>
+                                                <CheckBox fx:id="chkComprimirRespaldo" selected="true" text="Comprimir archivo de respaldo" textFill="WHITE">
+                                                   <font>
+                                                      <Font name="System Italic" size="13.0" />
+                                                   </font></CheckBox>                                             </children>
+                                          </VBox>
+
+                                          <Button fx:id="btnCrearRespaldo" onAction="#crearRespaldo" prefWidth="150.0" style="-fx-background-color: #8812ff; -fx-font-weight: bold;" text="Crear Respaldo" textFill="#220065" />
+                                       </children>
+                                    </VBox>
+                                 </children>
+                              </VBox>
+
+                              <!-- Log de actividad -->
+                              <VBox prefWidth="400.0" spacing="10.0">
+                                 <children>
+                                    <Label text="Log de Actividad" textFill="WHITE">
+                                       <font>
+                                          <Font name="System Bold Italic" size="14.0" />
+                                       </font></Label>
+                                    <TextArea fx:id="txtLog" editable="false" prefHeight="200.0" wrapText="true" VBox.vgrow="ALWAYS" />
+                                 </children>
+                              </VBox>
+                           </children>
+                        </HBox>
+                     </children>
+                  </VBox>
+               </content>
+            </Tab>
+         </tabs>
+      </TabPane>
+   </children>
+</VBox>

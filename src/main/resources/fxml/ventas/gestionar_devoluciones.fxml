@@ -1,0 +1,155 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.text.*?>
+
+<VBox prefHeight="800.0" prefWidth="1200.0" xmlns="http://javafx.com/javafx/17.0.12" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.pos.puntoventaocr.controllers.GestionarDevolucionesController">
+   <children>
+      <!-- Título -->
+      <HBox alignment="CENTER_LEFT" prefHeight="60.0" style="-fx-background-color: #a94fff; -fx-padding: 15;">
+         <children>
+            <Label text="Gestionar Devoluciones" textFill="WHITE">
+               <font>
+                  <Font name="System Bold" size="20.0" />
+               </font></Label>
+         </children>
+      </HBox>
+
+      <!-- Panel de nueva devolución -->
+      <VBox spacing="10.0" style="-fx-padding: 15; -fx-background-color: #a94fff;">
+         <children>
+            <Label style="-fx-font-weight: bold; -fx-font-size: 14px;" text="Crear Nueva Devolución" textFill="WHITE" />
+            <HBox alignment="CENTER_LEFT" spacing="15.0" style="-fx-background-color: #a94fff;">
+               <children>
+                  <VBox spacing="5.0" style="-fx-background-color: #a94fff;">
+                     <children>
+                        <Label text="Número de Venta:" textFill="WHITE" />
+                        <HBox spacing="10.0" style="-fx-background-color: #a94fff;">
+                           <children>
+                              <TextField fx:id="txtBuscarVenta" prefWidth="150.0" promptText="Ej: V-001" />
+                              <Button fx:id="btnBuscarVenta" onAction="#buscarVenta" style="-fx-background-color: #8812ff; -fx-text-fill: white;" text="Buscar" />
+                           </children>
+                        </HBox>
+                        <Label fx:id="lblVentaInfo" prefWidth="300.0" textFill="WHITE" wrapText="true" />
+                     </children>
+                  </VBox>
+                  <VBox spacing="5.0" style="-fx-background-color: #a94fff;">
+                     <children>
+                        <Label text="Motivo de Devolución:" textFill="WHITE">
+                           <font>
+                              <Font name="System Bold Italic" size="13.0" />
+                           </font></Label>
+                        <TextArea fx:id="txtMotivo" prefHeight="60.0" prefWidth="300.0" promptText="Describa el motivo de la devolución..." />
+                     </children>
+                  </VBox>
+                  <VBox spacing="5.0" style="-fx-background-color: #a94fff;">
+                     <children>
+                        <Label text="Monto a Devolver:" textFill="WHITE">
+                           <font>
+                              <Font name="System Bold Italic" size="13.0" />
+                           </font></Label>
+                        <TextField fx:id="txtMontoDevolucion" prefWidth="120.0" promptText="0.00" />
+                        <Button fx:id="btnCrearDevolucion" disable="true" onAction="#crearDevolucion" style="-fx-background-color: #8812ff; -fx-text-fill: white;" text="Crear Devolución" />
+                     </children>
+                  </VBox>
+               </children>
+            </HBox>
+         </children>
+      </VBox>
+
+      <Separator />
+
+      <!-- Filtros -->
+      <VBox spacing="10.0" style="-fx-padding: 15; -fx-background-color: #a545ff;">
+         <children>
+            <Label style="-fx-font-weight: bold;" text="Filtros de Búsqueda" textFill="WHITE" />
+            <HBox alignment="CENTER_LEFT" spacing="15.0" style="-fx-background-color: #a545ff;">
+               <children>
+                  <VBox spacing="5.0" style="-fx-background-color: #a545ff;">
+                     <children>
+                        <Label text="Fecha Desde:" textFill="WHITE">
+                           <font>
+                              <Font name="System Bold Italic" size="13.0" />
+                           </font></Label>
+                        <DatePicker fx:id="dpFechaDesde" prefWidth="150.0" style="-fx-background-color: #f1e3ff;" />
+                     </children>
+                  </VBox>
+                  <VBox spacing="5.0" style="-fx-background-color: #a545ff;">
+                     <children>
+                        <Label text="Fecha Hasta:" textFill="WHITE">
+                           <font>
+                              <Font name="System Bold Italic" size="13.0" />
+                           </font></Label>
+                        <DatePicker fx:id="dpFechaHasta" prefWidth="150.0" style="-fx-background-color: #f1e3ff;" />
+                     </children>
+                  </VBox>
+                  <VBox spacing="5.0" style="-fx-background-color: #a545ff;">
+                     <children>
+                        <Label text="Estado:" textFill="WHITE">
+                           <font>
+                              <Font name="System Bold Italic" size="13.0" />
+                           </font></Label>
+                        <ComboBox fx:id="cmbEstado" prefWidth="150.0" style="-fx-background-color: #f1e3ff;" />
+                     </children>
+                  </VBox>
+                  <VBox spacing="5.0" style="-fx-background-color: #a545ff;">
+                     <children>
+                        <Label text=" " />
+                        <Button fx:id="btnFiltrar" onAction="#filtrarDevoluciones" style="-fx-background-color: #8812ff; -fx-text-fill: white;" text="Filtrar" />
+                     </children>
+                  </VBox>
+               </children>
+            </HBox>
+         </children>
+      </VBox>
+
+      <Separator />
+
+      <!-- Contenido principal con tabla y detalles -->
+      <HBox spacing="10.0" style="-fx-padding: 15; -fx-background-color: #a545ff;" VBox.vgrow="ALWAYS">
+         <children>
+            <!-- Tabla de devoluciones -->
+            <VBox spacing="10.0" HBox.hgrow="ALWAYS">
+               <children>
+                  <Label style="-fx-font-weight: bold; -fx-font-size: 14px;" text="Lista de Devoluciones" textFill="WHITE" />
+                  <TableView fx:id="tablaDevoluciones" style="-fx-background-color: #f1e3ff;" VBox.vgrow="ALWAYS">
+                     <columns>
+                        <TableColumn fx:id="colNumero" prefWidth="120.0" text="Número" />
+                        <TableColumn fx:id="colVenta" prefWidth="100.0" text="Venta" />
+                        <TableColumn fx:id="colFecha" prefWidth="130.0" text="Fecha" />
+                        <TableColumn fx:id="colMotivo" prefWidth="150.0" text="Motivo" />
+                        <TableColumn fx:id="colMonto" prefWidth="100.0" text="Monto" />
+                        <TableColumn fx:id="colEstado" prefWidth="100.0" text="Estado" />
+                        <TableColumn fx:id="colProcesadoPor" prefWidth="120.0" text="Procesado Por" />
+                        <TableColumn fx:id="colAcciones" prefWidth="80.0" text="Acciones" />
+                     </columns>
+                  </TableView>
+               </children>
+            </VBox>
+
+            <!-- Panel de detalles -->
+            <VBox prefWidth="350.0" spacing="10.0">
+               <children>
+                  <Label style="-fx-font-weight: bold; -fx-font-size: 14px;" text="Detalles de la Devolución" textFill="WHITE" />
+                  <TextArea fx:id="txtDetalleDevolucion" editable="false" wrapText="true" VBox.vgrow="ALWAYS" />
+
+                  <!-- Botones de autorización -->
+                  <VBox spacing="10.0">
+                     <children>
+                        <Label style="-fx-font-weight: bold;" text="Autorización:" textFill="WHITE" />
+                        <HBox spacing="10.0">
+                           <children>
+                              <Button fx:id="btnAprobar" disable="true" onAction="#aprobarDevolucion" style="-fx-background-color: #8812ff; -fx-text-fill: white;" text="Aprobar" />
+                              <Button fx:id="btnRechazar" disable="true" onAction="#rechazarDevolucion" style="-fx-background-color: #dc3545; -fx-text-fill: white;" text="Rechazar" />
+                           </children>
+                        </HBox>
+                        <Label style="-fx-font-size: 12px; -fx-text-fill: gray;" text="* Solo gerentes y administradores pueden autorizar devoluciones" textFill="WHITE" wrapText="true" />
+                     </children>
+                  </VBox>
+               </children>
+            </VBox>
+         </children>
+      </HBox>
+   </children>
+</VBox>

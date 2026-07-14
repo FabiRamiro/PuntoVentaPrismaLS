@@ -1,0 +1,284 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.*?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.text.*?>
+
+<VBox xmlns="http://javafx.com/javafx/17.0.12" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.pos.puntoventaocr.controllers.ConfiguracionController">
+   <children>
+      <!-- Título -->
+      <HBox alignment="CENTER_LEFT" style="-fx-background-color: #a94fff;">
+         <children>
+            <Label style="-fx-font-size: 20px; -fx-font-weight: bold;" text="Configuración del Sistema" textFill="WHITE">
+               <HBox.margin>
+                  <Insets left="15.0" top="10.0" />
+               </HBox.margin></Label>
+         </children>
+      </HBox>
+
+      <!-- Contenido en pestañas -->
+      <TabPane style="-fx-background-color: #a94fff;" VBox.vgrow="ALWAYS">
+         <tabs>
+            <!-- Configuración General -->
+            <Tab text="General">
+               <content>
+                  <VBox spacing="15.0" style="-fx-padding: 20;">
+                     <children>
+                        <Label style="-fx-font-weight: bold; -fx-font-size: 14px;" text="Información de la Empresa" textFill="WHITE">
+                           <font>
+                              <Font name="System Bold Italic" size="13.0" />
+                           </font></Label>
+                        <Separator />
+                        <GridPane hgap="10.0" vgap="10.0">
+                           <columnConstraints>
+                              <ColumnConstraints hgrow="NEVER" minWidth="150.0" />
+                              <ColumnConstraints hgrow="ALWAYS" />
+                           </columnConstraints>
+                           <children>
+                              <Label text="Nombre de la Empresa:" textFill="WHITE" GridPane.columnIndex="0" GridPane.rowIndex="0">
+                                 <font>
+                                    <Font name="System Bold Italic" size="13.0" />
+                                 </font></Label>
+                              <TextField fx:id="txtNombreEmpresa" GridPane.columnIndex="1" GridPane.rowIndex="0" />
+
+                              <Label text="RIF/NIT:" textFill="WHITE" GridPane.columnIndex="0" GridPane.rowIndex="1">
+                                 <font>
+                                    <Font name="System Bold Italic" size="13.0" />
+                                 </font></Label>
+                              <TextField fx:id="txtRif" GridPane.columnIndex="1" GridPane.rowIndex="1" />
+
+                              <Label text="Dirección:" textFill="WHITE" GridPane.columnIndex="0" GridPane.rowIndex="2">
+                                 <font>
+                                    <Font name="System Bold Italic" size="13.0" />
+                                 </font></Label>
+                              <TextField fx:id="txtDireccion" GridPane.columnIndex="1" GridPane.rowIndex="2" />
+
+                              <Label text="Teléfono:" textFill="WHITE" GridPane.columnIndex="0" GridPane.rowIndex="3">
+                                 <font>
+                                    <Font name="System Bold Italic" size="13.0" />
+                                 </font></Label>
+                              <TextField fx:id="txtTelefono" GridPane.columnIndex="1" GridPane.rowIndex="3" />
+                           </children>
+                           <rowConstraints>
+                              <RowConstraints />
+                              <RowConstraints />
+                              <RowConstraints />
+                              <RowConstraints />
+                           </rowConstraints>
+                        </GridPane>
+                     </children>
+                  </VBox>
+               </content>
+            </Tab>
+
+            <!-- Configuración de Ventas -->
+            <Tab text="Ventas">
+               <content>
+                  <VBox spacing="15.0" style="-fx-padding: 20;">
+                     <children>
+                        <Label style="-fx-font-weight: bold; -fx-font-size: 14px;" text="Configuración de Ventas" textFill="WHITE">
+                           <font>
+                              <Font name="System Bold Italic" size="13.0" />
+                           </font></Label>
+                        <Separator />
+                        <GridPane hgap="10.0" vgap="10.0">
+                           <columnConstraints>
+                              <ColumnConstraints hgrow="NEVER" minWidth="180.0" />
+                              <ColumnConstraints hgrow="ALWAYS" />
+                           </columnConstraints>
+                           <children>
+                              <Label text="IVA (%):" textFill="WHITE" GridPane.columnIndex="0" GridPane.rowIndex="0">
+                                 <font>
+                                    <Font name="System Bold Italic" size="13.0" />
+                                 </font></Label>
+                              <TextField fx:id="txtIva" GridPane.columnIndex="1" GridPane.rowIndex="0" />
+
+                              <Label text="Moneda:" textFill="WHITE" GridPane.columnIndex="0" GridPane.rowIndex="1">
+                                 <font>
+                                    <Font name="System Bold Italic" size="13.0" />
+                                 </font></Label>
+                              <ComboBox fx:id="cmbMoneda" style="-fx-background-color: #f1e3ff;" GridPane.columnIndex="1" GridPane.rowIndex="1" />
+
+                              <Label text="Serie de Ventas:" textFill="WHITE" GridPane.columnIndex="0" GridPane.rowIndex="2">
+                                 <font>
+                                    <Font name="System Bold Italic" size="13.0" />
+                                 </font></Label>
+                              <TextField fx:id="txtSerieVentas" GridPane.columnIndex="1" GridPane.rowIndex="2" />
+
+                              <Label text="Mensaje en Ticket:" textFill="WHITE" GridPane.columnIndex="0" GridPane.rowIndex="3">
+                                 <font>
+                                    <Font name="System Bold Italic" size="13.0" />
+                                 </font></Label>
+                              <TextField fx:id="txtMensajeTicket" GridPane.columnIndex="1" GridPane.rowIndex="3" />
+                           </children>
+                           <rowConstraints>
+                              <RowConstraints />
+                              <RowConstraints />
+                              <RowConstraints />
+                              <RowConstraints />
+                              <RowConstraints />
+                           </rowConstraints>
+                        </GridPane>
+                     </children>
+                  </VBox>
+               </content>
+            </Tab>
+
+            <!-- Configuración OCR -->
+            <Tab text="OCR">
+               <content>
+                  <VBox spacing="15.0" style="-fx-padding: 20;">
+                     <children>
+                        <Label style="-fx-font-weight: bold; -fx-font-size: 14px;" text="Configuración OCR" textFill="WHITE">
+                           <font>
+                              <Font name="System Bold Italic" size="13.0" />
+                           </font></Label>
+                        <Separator />
+                        <GridPane hgap="10.0" vgap="10.0">
+                           <columnConstraints>
+                              <ColumnConstraints hgrow="NEVER" minWidth="180.0" />
+                              <ColumnConstraints hgrow="ALWAYS" />
+                           </columnConstraints>
+                           <children>
+                              <Label text="Motor OCR:" textFill="WHITE" GridPane.columnIndex="0" GridPane.rowIndex="0">
+                                 <font>
+                                    <Font name="System Bold Italic" size="13.0" />
+                                 </font></Label>
+                              <ComboBox fx:id="cmbMotorOCR" style="-fx-background-color: #f1e3ff;" GridPane.columnIndex="1" GridPane.rowIndex="0" />
+
+                              <Label text="Carpeta de archivos:" textFill="WHITE" GridPane.columnIndex="0" GridPane.rowIndex="1">
+                                 <font>
+                                    <Font name="System Bold Italic" size="13.0" />
+                                 </font></Label>
+                              <HBox spacing="10.0" GridPane.columnIndex="1" GridPane.rowIndex="1">
+                                 <children>
+                                    <TextField fx:id="txtCarpetaArchivos" HBox.hgrow="ALWAYS" />
+                                    <Button onAction="#seleccionarCarpeta" style="-fx-background-color: #f1e3ff;" text="Examinar" textFill="#220065" />
+                                 </children>
+                              </HBox>
+                           </children>
+                           <rowConstraints>
+                              <RowConstraints />
+                              <RowConstraints />
+                              <RowConstraints />
+                           </rowConstraints>
+                        </GridPane>
+                     </children>
+                  </VBox>
+               </content>
+            </Tab>
+
+            <!-- NUEVA PESTAÑA: Configuración Bancaria -->
+            <Tab text="Datos Bancarios">
+               <content>
+                  <VBox spacing="15.0" style="-fx-padding: 20;">
+                     <children>
+                        <Label style="-fx-font-weight: bold; -fx-font-size: 14px;" text="Información Bancaria para Transferencias" textFill="WHITE">
+                           <font>
+                              <Font name="System Bold Italic" size="13.0" />
+                           </font></Label>
+                        <Separator />
+
+                        <GridPane hgap="10.0" vgap="15.0">
+                           <columnConstraints>
+                              <ColumnConstraints hgrow="NEVER" minWidth="180.0" />
+                              <ColumnConstraints hgrow="ALWAYS" />
+                           </columnConstraints>
+                           <children>
+                              <Label text="🏦 Banco:" textFill="WHITE" GridPane.columnIndex="0" GridPane.rowIndex="0">
+                                 <font>
+                                    <Font name="System Bold Italic" size="13.0" />
+                                 </font></Label>
+                              <VBox spacing="5.0" GridPane.columnIndex="1" GridPane.rowIndex="0">
+                                 <children>
+                                    <TextField fx:id="txtBancoEmpresa" promptText="Ej: Banco de Venezuela, Banesco, Mercantil..." />
+                                    <Label style="-fx-text-fill: #666; -fx-font-size: 11px;" text="Escriba el nombre completo de su banco" textFill="WHITE">
+                                       <font>
+                                          <Font name="System Bold Italic" size="13.0" />
+                                       </font></Label>
+                                 </children>
+                              </VBox>
+
+                              <Label text="💳 Tipo de Cuenta:" textFill="WHITE" GridPane.columnIndex="0" GridPane.rowIndex="1">
+                                 <font>
+                                    <Font name="System Bold Italic" size="13.0" />
+                                 </font></Label>
+                              <ComboBox fx:id="cmbTipoCuenta" style="-fx-background-color: #f1e3ff;" GridPane.columnIndex="1" GridPane.rowIndex="1" />
+
+                              <Label text="🔢 Número de Cuenta:" textFill="WHITE" GridPane.columnIndex="0" GridPane.rowIndex="2">
+                                 <font>
+                                    <Font name="System Bold Italic" size="13.0" />
+                                 </font></Label>
+                              <VBox spacing="5.0" GridPane.columnIndex="1" GridPane.rowIndex="2">
+                                 <children>
+                                    <TextField fx:id="txtCuentaDestino" promptText="Ej: 0102-1234-56-1234567890" />
+                                    <Label style="-fx-text-fill: #666; -fx-font-size: 11px;" text="Formato: 20 dígitos con guiones separadores" textFill="WHITE">
+                                       <font>
+                                          <Font name="System Bold Italic" size="13.0" />
+                                       </font></Label>
+                                 </children>
+                              </VBox>
+
+                              <Label text="👤 Nombre del Beneficiario:" textFill="WHITE" GridPane.columnIndex="0" GridPane.rowIndex="3">
+                                 <font>
+                                    <Font name="System Bold Italic" size="13.0" />
+                                 </font></Label>
+                              <VBox spacing="5.0" GridPane.columnIndex="1" GridPane.rowIndex="3">
+                                 <children>
+                                    <TextField fx:id="txtNombreBeneficiario" promptText="Ej: TU EMPRESA C.A." />
+                                    <Label style="-fx-text-fill: #666; -fx-font-size: 11px;" text="Exactamente como aparece en el banco" />
+                                 </children>
+                              </VBox>
+
+                              <Label text="🆔 RIF/NIT de la Empresa:" textFill="WHITE" GridPane.columnIndex="0" GridPane.rowIndex="4">
+                                 <font>
+                                    <Font name="System Bold Italic" size="13.0" />
+                                 </font></Label>
+                              <VBox spacing="5.0" GridPane.columnIndex="1" GridPane.rowIndex="4">
+                                 <children>
+                                    <TextField fx:id="txtRifBancario" promptText="Ej: J-12345678-9" />
+                                    <Label style="-fx-text-fill: #666; -fx-font-size: 11px;" text="RIF/NIT para identificación fiscal (NO es el número de cuenta)" textFill="WHITE">
+                                       <font>
+                                          <Font name="System Bold Italic" size="13.0" />
+                                       </font></Label>
+                                 </children>
+                              </VBox>
+
+                              <Label text="📧 Email de Notificación:" textFill="WHITE" GridPane.columnIndex="0" GridPane.rowIndex="5">
+                                 <font>
+                                    <Font name="System Bold Italic" size="13.0" />
+                                 </font></Label>
+                              <TextField fx:id="txtEmailNotificacion" promptText="email@empresa.com" GridPane.columnIndex="1" GridPane.rowIndex="5" />
+                           </children>
+                           <rowConstraints>
+                              <RowConstraints />
+                              <RowConstraints />
+                              <RowConstraints />
+                              <RowConstraints />
+                              <RowConstraints />
+                              <RowConstraints />
+                           </rowConstraints>
+                        </GridPane>
+                     </children>
+                  </VBox>
+               </content>
+            </Tab>
+         </tabs>
+      </TabPane>
+
+      <!-- Botones de acción -->
+      <HBox alignment="CENTER_RIGHT" spacing="10.0" style="-fx-background-color: #a94fff;">
+         <children>
+            <Button fx:id="btnGuardar" onAction="#guardarConfiguracion" style="-fx-background-color: #8812ff; -fx-text-fill: white;" text="Guardar">
+               <HBox.margin>
+                  <Insets bottom="15.0" right="15.0" />
+               </HBox.margin></Button>
+            <Button fx:id="btnRestaurar" onAction="#restaurarDefecto" style="-fx-background-color: #f1e3ff;" text="Restaurar Defecto" textFill="#220065">
+               <HBox.margin>
+                  <Insets bottom="15.0" right="15.0" />
+               </HBox.margin></Button>
+         </children>
+      </HBox>
+   </children>
+</VBox>

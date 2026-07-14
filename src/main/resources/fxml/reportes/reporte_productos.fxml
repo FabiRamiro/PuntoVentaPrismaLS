@@ -1,0 +1,93 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.*?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.text.*?>
+
+<VBox xmlns="http://javafx.com/javafx/17.0.12" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.pos.puntoventaocr.controllers.ReporteProductosController">
+   <children>
+      <!-- Título -->
+      <HBox alignment="CENTER_LEFT" style="-fx-background-color: #a94fff; -fx-padding: 15;">
+         <children>
+            <Label style="-fx-font-size: 20px; -fx-font-weight: bold;" text="Reporte de Productos Más Vendidos" textFill="WHITE" />
+         </children>
+      </HBox>
+
+      <!-- Filtros -->
+      <ToolBar style="-fx-background-color: #a545ff;">
+         <items>
+            <Label text="Desde:" textFill="WHITE">
+               <font>
+                  <Font name="System Bold Italic" size="13.0" />
+               </font></Label>
+            <DatePicker fx:id="dpFechaDesde" style="-fx-background-color: #f1e3ff;" />
+            <Label text="Hasta:" textFill="WHITE">
+               <font>
+                  <Font name="System Bold Italic" size="13.0" />
+               </font></Label>
+            <DatePicker fx:id="dpFechaHasta" style="-fx-background-color: #f1e3ff;" />
+            <Label text="Categoría:" textFill="WHITE">
+               <font>
+                  <Font name="System Bold Italic" size="13.0" />
+               </font></Label>
+            <ComboBox fx:id="cmbCategoria" prefWidth="150.0" style="-fx-background-color: #f1e3ff;" />
+            <Label text="Top:" textFill="WHITE">
+               <font>
+                  <Font name="System Bold Italic" size="13.0" />
+               </font></Label>
+            <ComboBox fx:id="cmbTop" prefWidth="80.0" style="-fx-background-color: #f1e3ff;" />
+            <Button fx:id="btnGenerar" onAction="#generarReporte" style="-fx-background-color: #8812ff; -fx-text-fill: white;" text="Generar" />
+            <Button fx:id="btnExportar" onAction="#exportarReporte" style="-fx-background-color: #f1e3ff;" text="Exportar PDF" />
+         </items>
+         <VBox.margin>
+            <Insets />
+         </VBox.margin>
+      </ToolBar>
+
+      <!-- Tabla de productos más vendidos -->
+      <TableView fx:id="tablaProductosMasVendidos" style="-fx-background-color: white;" VBox.vgrow="ALWAYS">
+         <columns>
+            <TableColumn fx:id="colPosicion" prefWidth="80.0" text="Posición" />
+            <TableColumn fx:id="colCodigo" prefWidth="100.0" text="Código" />
+            <TableColumn fx:id="colNombre" prefWidth="200.0" text="Producto" />
+            <TableColumn fx:id="colCategoria" prefWidth="120.0" text="Categoría" />
+            <TableColumn fx:id="colCantidadVendida" prefWidth="120.0" text="Cantidad Vendida" />
+            <TableColumn fx:id="colMontoTotal" prefWidth="120.0" text="Monto Total" />
+            <TableColumn fx:id="colPorcentaje" prefWidth="100.0" text="Porcentaje Ventas" />
+         </columns>
+      </TableView>
+
+      <!-- Resumen -->
+      <GridPane hgap="20.0" style="-fx-padding: 15; -fx-background-color: #f1e3ff;">
+         <columnConstraints>
+            <ColumnConstraints hgrow="ALWAYS" />
+            <ColumnConstraints hgrow="ALWAYS" />
+            <ColumnConstraints hgrow="ALWAYS" />
+         </columnConstraints>
+         <children>
+            <VBox alignment="CENTER" GridPane.columnIndex="0">
+               <children>
+                  <Label style="-fx-font-weight: bold;" text="Productos Vendidos" textFill="#220065" />
+                  <Label fx:id="lblTotalProductos" style="-fx-font-size: 18px; -fx-text-fill: #007bff;" text="0" />
+               </children>
+            </VBox>
+            <VBox alignment="CENTER" GridPane.columnIndex="1">
+               <children>
+                  <Label style="-fx-font-weight: bold;" text="Unidades Totales" textFill="#220065" />
+                  <Label fx:id="lblUnidadesTotales" style="-fx-font-size: 18px; -fx-text-fill: #28a745;" text="0" />
+               </children>
+            </VBox>
+            <VBox alignment="CENTER" GridPane.columnIndex="2">
+               <children>
+                  <Label style="-fx-font-weight: bold;" text="Monto Total" textFill="#220065" />
+                  <Label fx:id="lblMontoTotal" style="-fx-font-size: 18px; -fx-text-fill: #ffc107;" text="0.00" />
+               </children>
+            </VBox>
+         </children>
+         <rowConstraints>
+            <RowConstraints />
+         </rowConstraints>
+      </GridPane>
+   </children>
+</VBox>

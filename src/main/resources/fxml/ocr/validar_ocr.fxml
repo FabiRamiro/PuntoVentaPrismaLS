@@ -1,0 +1,269 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.*?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.image.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.text.*?>
+
+<ScrollPane fitToHeight="true" fitToWidth="true" hbarPolicy="AS_NEEDED" vbarPolicy="AS_NEEDED" xmlns="http://javafx.com/javafx/17.0.12" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.pos.puntoventaocr.controllers.ValidarOCRController">
+   <content>
+      <VBox spacing="10.0" style="-fx-padding: 10; -fx-background-color: #a94fff;">
+         <children>
+            <!-- Título -->
+            <HBox alignment="CENTER_LEFT" style="-fx-background-color: #a94fff; -fx-padding: 15;">
+               <children>
+                  <Label style="-fx-font-size: 20px; -fx-font-weight: bold;" text="Validación de Comprobantes OCR" textFill="WHITE" />
+               </children>
+            </HBox>
+
+            <!-- Panel de carga y procesamiento -->
+            <VBox spacing="15.0" style="-fx-padding: 15; -fx-border-color: #dee2e6; -fx-border-radius: 5;">
+               <children>
+                  <Label style="-fx-font-weight: bold; -fx-font-size: 14px;" text="1. Cargar Comprobante de Transferencia" textFill="WHITE">
+                     <font>
+                        <Font name="System Bold Italic" size="13.0" />
+                     </font></Label>
+                  <Separator />
+
+                  <HBox alignment="CENTER_LEFT" spacing="15.0" style="-fx-padding: 10;">
+                     <children>
+                        <VBox spacing="10.0">
+                           <children>
+                              <Label text="Seleccionar archivo:" textFill="WHITE">
+                                 <font>
+                                    <Font name="System Bold Italic" size="13.0" />
+                                 </font></Label>
+                              <HBox spacing="10.0">
+                                 <children>
+                                    <TextField fx:id="txtRutaArchivo" editable="false" prefWidth="300.0" promptText="Seleccione imagen del comprobante..." />
+                                    <Button fx:id="btnSeleccionarArchivo" onAction="#seleccionarArchivo" style="-fx-background-color: #f1e3ff;" text="Examinar..." />
+                                 </children>
+                              </HBox>
+                              <Label style="-fx-text-fill: #6c757d; -fx-font-size: 11px;" text="Formatos soportados: JPG, PNG, PDF" textFill="WHITE" />
+                           </children>
+                        </VBox>
+
+                        <VBox alignment="CENTER" prefHeight="58.0" prefWidth="142.0" spacing="10.0">
+                           <children>
+                              <Button fx:id="btnProcesarOCR" disable="true" onAction="#procesarOCR" style="-fx-background-color: #8812ff; -fx-text-fill: white; -fx-font-size: 14px; -fx-padding: 12;" text="Procesar con OCR">
+                                 <VBox.margin>
+                                    <Insets top="15.0" />
+                                 </VBox.margin></Button>
+                              <ProgressIndicator fx:id="progressOCR" prefHeight="40.0" prefWidth="40.0" visible="false" />
+                              <Label fx:id="lblEstadoProceso" text="" />
+                           </children>
+                        </VBox>
+                     </children>
+                  </HBox>
+
+                  <!-- Vista previa de la imagen -->
+                  <VBox alignment="CENTER" spacing="10.0">
+                     <children>
+                        <Label style="-fx-font-weight: bold;" text="Vista Previa del Comprobante" textFill="WHITE">
+                           <font>
+                              <Font name="System Bold Italic" size="13.0" />
+                           </font></Label>
+                        <ScrollPane fitToHeight="true" fitToWidth="true" prefHeight="400.0" prefWidth="800.0" style="-fx-border-color: #dee2e6;">
+                           <content>
+                              <ImageView fx:id="imgComprobante" fitHeight="380.0" fitWidth="780.0" pickOnBounds="true" preserveRatio="true" smooth="true" style="-fx-background-color: #f8f9fa; -fx-border-color: #dee2e6;" />
+                           </content>
+                        </ScrollPane>
+                        <HBox alignment="CENTER" spacing="10.0">
+                           <children>
+                              <Button fx:id="btnZoomIn" onAction="#aumentarZoom" style="-fx-background-color: #28a745; -fx-text-fill: white;" text="Zoom +" />
+                              <Button fx:id="btnZoomOut" onAction="#reducirZoom" style="-fx-background-color: #ffc107; -fx-text-fill: white;" text="Zoom -" />
+                              <Button fx:id="btnZoomReset" onAction="#resetearZoom" style="-fx-background-color: #17a2b8; -fx-text-fill: white;" text="Tamaño Original" />
+                              <Button fx:id="btnVerCompleta" onAction="#verImagenCompleta" style="-fx-background-color: #6f42c1; -fx-text-fill: white;" text="Ver Imagen Completa" />
+                           </children>
+                        </HBox>
+                     </children>
+                  </VBox>
+               </children>
+            </VBox>
+
+            <!-- Panel de datos extraídos y validación -->
+            <VBox spacing="15.0" style="-fx-padding: 15; -fx-border-color: #dee2e6; -fx-border-radius: 5;">
+               <children>
+                  <Label style="-fx-font-weight: bold; -fx-font-size: 14px;" text="2. Datos Extraídos y Validación" textFill="WHITE">
+                     <font>
+                        <Font name="System Bold Italic" size="13.0" />
+                     </font></Label>
+                  <Separator />
+
+                  <HBox spacing="20.0">
+                     <children>
+                        <!-- Formulario de datos extraídos -->
+                        <VBox spacing="15.0" HBox.hgrow="ALWAYS">
+                           <children>
+                              <Label style="-fx-font-weight: bold;" text="Datos Extraídos del Comprobante" textFill="WHITE">
+                                 <font>
+                                    <Font name="System Bold Italic" size="13.0" />
+                                 </font></Label>
+
+                              <GridPane hgap="10.0" vgap="10.0">
+                                 <columnConstraints>
+                                    <ColumnConstraints hgrow="NEVER" minWidth="120.0" />
+                                    <ColumnConstraints hgrow="ALWAYS" />
+                                 </columnConstraints>
+
+                                 <children>
+                                    <Label text="Banco Emisor:" textFill="WHITE" GridPane.columnIndex="0" GridPane.rowIndex="0">
+                                       <font>
+                                          <Font name="System Italic" size="13.0" />
+                                       </font></Label>
+                                    <TextField fx:id="txtBancoEmisor" GridPane.columnIndex="1" GridPane.rowIndex="0" />
+
+                                    <Label text="Referencia:" textFill="WHITE" GridPane.columnIndex="0" GridPane.rowIndex="1">
+                                       <font>
+                                          <Font name="System Italic" size="13.0" />
+                                       </font></Label>
+                                    <TextField fx:id="txtReferencia" GridPane.columnIndex="1" GridPane.rowIndex="1" />
+
+                                    <Label text="Monto:" textFill="WHITE" GridPane.columnIndex="0" GridPane.rowIndex="2">
+                                       <font>
+                                          <Font name="System Italic" size="13.0" />
+                                       </font></Label>
+                                    <TextField fx:id="txtMonto" GridPane.columnIndex="1" GridPane.rowIndex="2" />
+
+                                    <Label text="Fecha:" textFill="WHITE" GridPane.columnIndex="0" GridPane.rowIndex="3">
+                                       <font>
+                                          <Font name="System Italic" size="13.0" />
+                                       </font></Label>
+                                    <DatePicker fx:id="dpFecha" GridPane.columnIndex="1" GridPane.rowIndex="3" />
+
+                                    <Label text="Cuenta Remitente:" textFill="WHITE" GridPane.columnIndex="0" GridPane.rowIndex="4">
+                                       <font>
+                                          <Font name="System Italic" size="13.0" />
+                                       </font></Label>
+                                    <TextField fx:id="txtCuentaRemitente" GridPane.columnIndex="1" GridPane.rowIndex="4" />
+
+                                    <Label text="Beneficiario:" textFill="WHITE" GridPane.columnIndex="0" GridPane.rowIndex="5">
+                                       <font>
+                                          <Font name="System Italic" size="13.0" />
+                                       </font></Label>
+                                    <TextField fx:id="txtBeneficiario" GridPane.columnIndex="1" GridPane.rowIndex="5" />
+                                 </children>
+                                 <rowConstraints>
+                                    <RowConstraints />
+                                    <RowConstraints />
+                                    <RowConstraints />
+                                    <RowConstraints />
+                                    <RowConstraints />
+                                    <RowConstraints />
+                                 </rowConstraints>
+                              </GridPane>
+
+                              <HBox spacing="10.0">
+                                 <children>
+                                    <Button fx:id="btnLimpiarFormulario" onAction="#limpiarFormulario" style="-fx-background-color: #f1e3ff;" text="Limpiar" />
+                                 </children>
+                              </HBox>
+                           </children>
+                        </VBox>
+
+                        <!-- Panel de validación -->
+                        <VBox spacing="15.0" HBox.hgrow="ALWAYS">
+                           <children>
+                              <Label style="-fx-font-weight: bold;" text="Validación Automática" textFill="WHITE">
+                                 <font>
+                                    <Font name="System Bold Italic" size="13.0" />
+                                 </font></Label>
+
+                              <!-- Indicadores de validación -->
+                              <VBox spacing="8.0">
+                                 <children>
+                                    <HBox alignment="CENTER_LEFT" spacing="10.0">
+                                       <children>
+                                          <Label fx:id="lblValidacionMonto" style="-fx-font-size: 20px;" text="⏳" textFill="WHITE" />
+                                          <Label fx:id="txtValidacionMonto" text="Validando monto con venta..." textFill="WHITE">
+                                             <font>
+                                                <Font name="System Italic" size="13.0" />
+                                             </font></Label>
+                                       </children>
+                                    </HBox>
+
+                                    <HBox alignment="CENTER_LEFT" spacing="10.0">
+                                       <children>
+                                          <Label fx:id="lblValidacionFecha" style="-fx-font-size: 20px;" text="⏳" textFill="WHITE" />
+                                          <Label fx:id="txtValidacionFecha" text="Validando fecha de transferencia..." textFill="WHITE">
+                                             <font>
+                                                <Font name="System Italic" size="13.0" />
+                                             </font></Label>
+                                       </children>
+                                    </HBox>
+
+                                    <HBox alignment="CENTER_LEFT" spacing="10.0">
+                                       <children>
+                                          <Label fx:id="lblValidacionReferencia" style="-fx-font-size: 20px;" text="⏳" textFill="WHITE" />
+                                          <Label fx:id="txtValidacionReferencia" text="Verificando referencia única..." textFill="WHITE">
+                                             <font>
+                                                <Font name="System Italic" size="13.0" />
+                                             </font></Label>
+                                       </children>
+                                    </HBox>
+                                 </children>
+                              </VBox>
+
+                              <Separator />
+
+                              <!-- Búsqueda de venta asociada -->
+                              <VBox spacing="10.0">
+                                 <children>
+                                    <Label style="-fx-font-weight: bold;" text="Asociar con Venta" textFill="WHITE">
+                                       <font>
+                                          <Font name="System Bold Italic" size="13.0" />
+                                       </font></Label>
+                                    <HBox spacing="10.0">
+                                       <children>
+                                          <TextField fx:id="txtBuscarVenta" prefWidth="150.0" promptText="Número de venta..." />
+                                          <Button fx:id="btnBuscarVenta" onAction="#buscarVenta" style="-fx-background-color: #f1e3ff;" text="Buscar" />
+                                       </children>
+                                    </HBox>
+                                    <Label fx:id="lblVentaEncontrada" text="" />
+                                 </children>
+                              </VBox>
+
+                              <Separator />
+
+                              <!-- Observaciones -->
+                              <VBox spacing="5.0">
+                                 <children>
+                                    <Label style="-fx-font-weight: bold;" text="Observaciones" textFill="WHITE">
+                                       <font>
+                                          <Font name="System Bold Italic" size="13.0" />
+                                       </font></Label>
+                                    <TextArea fx:id="txtObservaciones" prefHeight="80.0" promptText="Agregue observaciones sobre la validación..." />
+                                 </children>
+                              </VBox>
+                           </children>
+                        </VBox>
+                     </children>
+                  </HBox>
+
+                  <!-- Botones de acción principales - Siempre visibles al final -->
+                  <Separator />
+                  <HBox alignment="CENTER" spacing="15.0" style="-fx-padding: 10; -fx-background-color: #a94fff;">
+                     <children>
+                        <Button fx:id="btnValidar" disable="true" onAction="#validarComprobante" style="-fx-background-color: #8812ff; -fx-text-fill: white; -fx-font-weight: bold; -fx-font-size: 14px; -fx-padding: 12 20;" text="✓ Validar Comprobante" />
+                        <Button fx:id="btnRechazar" disable="true" onAction="#rechazarComprobante" style="-fx-background-color: #dc3545; -fx-text-fill: white; -fx-font-weight: bold; -fx-font-size: 14px; -fx-padding: 12 20;" text="✗ Rechazar Comprobante" />
+                     </children>
+                  </HBox>
+               </children>
+            </VBox>
+
+            <!-- Barra de estado -->
+            <ToolBar style="-fx-background-color: #a94fff;">
+               <items>
+                  <Label fx:id="lblEstadoGeneral" text="Listo para procesar comprobantes" textFill="WHITE">
+                     <font>
+                        <Font name="System Bold Italic" size="13.0" />
+                     </font></Label>
+                  <Region HBox.hgrow="ALWAYS" />
+                  <Label fx:id="lblTiempoProcesamientoOCR" text="" />
+               </items>
+            </ToolBar>
+         </children>
+      </VBox>
+   </content>
+</ScrollPane>

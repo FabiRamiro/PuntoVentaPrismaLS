@@ -1,0 +1,131 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.*?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.text.*?>
+
+<DialogPane style="-fx-background-color: #a94fff;" xmlns="http://javafx.com/javafx/17.0.12" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.pos.puntoventaocr.controllers.DuplicarProductoController">
+   <header>
+      <Label style="-fx-font-size: 16px; -fx-font-weight: bold;" text="Duplicar Producto" textFill="WHITE">
+         <padding>
+            <Insets left="10.0" top="10.0" />
+         </padding></Label>
+   </header>
+
+   <content>
+      <VBox prefWidth="450.0" spacing="15.0">
+         <padding>
+            <Insets bottom="20.0" left="20.0" right="20.0" top="20.0" />
+         </padding>
+
+         <!-- Información del producto original -->
+         <VBox spacing="10.0">
+            <children>
+               <Label text="Producto Original" textFill="WHITE">
+                  <font>
+                     <Font name="System Bold Italic" size="13.0" />
+                  </font></Label>
+               <Separator />
+               <Label fx:id="lblProductoOriginal" text="Nombre del producto original" textFill="WHITE">
+                  <font>
+                     <Font name="System Bold Italic" size="14.0" />
+                  </font></Label>
+               <Label fx:id="lblInfoOriginal" style="-fx-font-size: 12px; -fx-text-fill: #6c757d;" text="Información adicional" textFill="#ffeaea" />
+            </children>
+         </VBox>
+
+         <!-- Datos para el producto duplicado -->
+         <VBox spacing="10.0">
+            <children>
+               <Label text="Datos del Producto Duplicado" textFill="WHITE">
+                  <font>
+                     <Font name="System Bold Italic" size="13.0" />
+                  </font></Label>
+               <Separator />
+
+               <GridPane hgap="10.0" vgap="10.0">
+                  <columnConstraints>
+                     <ColumnConstraints halignment="RIGHT" minWidth="120.0" />
+                     <ColumnConstraints hgrow="ALWAYS" minWidth="250.0" />
+                  </columnConstraints>
+
+                  <Label text="Nuevo Nombre:" textFill="WHITE" GridPane.columnIndex="0" GridPane.rowIndex="0">
+                     <font>
+                        <Font name="System Italic" size="13.0" />
+                     </font></Label>
+                  <TextField fx:id="txtNuevoNombre" GridPane.columnIndex="1" GridPane.rowIndex="0" />
+
+                  <Label text="Nuevo Código:" textFill="WHITE" GridPane.columnIndex="0" GridPane.rowIndex="1">
+                     <font>
+                        <Font name="System Italic" size="13.0" />
+                     </font></Label>
+                  <TextField fx:id="txtNuevoCodigo" promptText="Dejar vacío para auto-generar" GridPane.columnIndex="1" GridPane.rowIndex="1" />
+
+                  <Label text="Nueva Marca:" textFill="WHITE" GridPane.columnIndex="0" GridPane.rowIndex="2">
+                     <font>
+                        <Font name="System Italic" size="13.0" />
+                     </font></Label>
+                  <TextField fx:id="txtNuevaMarca" GridPane.columnIndex="1" GridPane.rowIndex="2" />
+
+                  <Label text="Categoría:" textFill="WHITE" GridPane.columnIndex="0" GridPane.rowIndex="3">
+                     <font>
+                        <Font name="System Italic" size="13.0" />
+                     </font></Label>
+                  <ComboBox fx:id="cmbNuevaCategoria" prefWidth="250.0" style="-fx-background-color: #f1e3ff;" GridPane.columnIndex="1" GridPane.rowIndex="3" />
+                  <rowConstraints>
+                     <RowConstraints />
+                     <RowConstraints />
+                     <RowConstraints />
+                     <RowConstraints />
+                  </rowConstraints>
+               </GridPane>
+            </children>
+         </VBox>
+
+         <!-- Opciones de duplicación -->
+         <VBox spacing="10.0">
+            <children>
+               <Label text="Opciones de Duplicación" textFill="WHITE">
+                  <font>
+                     <Font name="System Bold Italic" size="13.0" />
+                  </font></Label>
+               <Separator />
+               <CheckBox fx:id="chkCopiarPrecios" selected="true" text="Copiar precios del producto original" textFill="WHITE">
+                  <font>
+                     <Font name="System Italic" size="13.0" />
+                  </font></CheckBox>
+               <CheckBox fx:id="chkCopiarStock" text="Copiar stock del producto original" textFill="WHITE">
+                  <font>
+                     <Font name="System Italic" size="13.0" />
+                  </font></CheckBox>
+               <CheckBox fx:id="chkCopiarDescripciones" selected="true" text="Copiar descripciones del producto original" textFill="WHITE">
+                  <font>
+                     <Font name="System Italic" size="13.0" />
+                  </font></CheckBox>
+               <CheckBox fx:id="chkCopiarImagen" selected="true" text="Copiar imagen del producto original" textFill="WHITE">
+                  <font>
+                     <Font name="System Italic" size="13.0" />
+                  </font></CheckBox>
+            </children>
+         </VBox>
+
+         <!-- Stock inicial si no se copia -->
+         <VBox fx:id="panelStockManual" spacing="10.0">
+            <children>
+               <Label text="Stock Inicial" textFill="WHITE">
+                  <font>
+                     <Font name="System Bold Italic" size="13.0" />
+                  </font></Label>
+               <Separator />
+               <TextField fx:id="txtStockInicial" promptText="0" text="0" />
+            </children>
+         </VBox>
+      </VBox>
+   </content>
+
+   <buttonTypes>
+      <ButtonType fx:constant="OK" />
+      <ButtonType fx:constant="CANCEL" />
+   </buttonTypes>
+</DialogPane>

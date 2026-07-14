@@ -1,0 +1,87 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.*?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.text.*?>
+
+<VBox xmlns="http://javafx.com/javafx/17.0.12" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.pos.puntoventaocr.controllers.HistorialOCRController">
+   <children>
+      <!-- Título -->
+      <HBox alignment="CENTER_LEFT" style="-fx-background-color: #a94fff;">
+         <children>
+            <Label style="-fx-font-size: 20px; -fx-font-weight: bold;" text="Historial de Validaciones OCR" textFill="WHITE">
+               <HBox.margin>
+                  <Insets left="10.0" top="10.0" />
+               </HBox.margin></Label>
+         </children>
+      </HBox>
+
+      <!-- Filtros -->
+      <ToolBar style="-fx-background-color: #a545ff;">
+         <items>
+            <Label text="Desde:" textFill="WHITE">
+               <font>
+                  <Font name="System Bold Italic" size="13.0" />
+               </font></Label>
+            <DatePicker fx:id="dpFechaDesde" style="-fx-background-color: #f1e3ff;" />
+            <Label text="Hasta:" textFill="WHITE">
+               <font>
+                  <Font name="System Bold Italic" size="13.0" />
+               </font></Label>
+            <DatePicker fx:id="dpFechaHasta" style="-fx-background-color: #f1e3ff;" />
+            <Label text="Estado:" textFill="WHITE">
+               <font>
+                  <Font name="System Bold Italic" size="13.0" />
+               </font></Label>
+            <ComboBox fx:id="cmbEstado" prefWidth="120.0" style="-fx-background-color: #f1e3ff;" />
+            <Label text="Usuario:" textFill="WHITE">
+               <font>
+                  <Font name="System Bold Italic" size="13.0" />
+               </font></Label>
+            <ComboBox fx:id="cmbUsuario" prefWidth="150.0" style="-fx-background-color: #f1e3ff;" />
+            <Button fx:id="btnFiltrar" onAction="#aplicarFiltros" style="-fx-background-color: #f1e3ff;" text="Filtrar" textFill="#220065" />
+            <Button fx:id="btnLimpiarFiltros" onAction="#limpiarFiltros" style="-fx-background-color: #f1e3ff;" text="Limpiar" textFill="#220065" />
+         </items>
+      </ToolBar>
+
+      <!-- Tabla de validaciones OCR -->
+      <TableView fx:id="tablaHistorialOCR" VBox.vgrow="ALWAYS">
+         <columns>
+            <TableColumn fx:id="colId" prefWidth="80.0" text="ID" />
+            <TableColumn fx:id="colFecha" prefWidth="120.0" text="Fecha" />
+            <TableColumn fx:id="colVenta" prefWidth="100.0" text="Venta" />
+            <TableColumn fx:id="colBanco" prefWidth="120.0" text="Banco" />
+            <TableColumn fx:id="colReferencia" prefWidth="150.0" text="Referencia" />
+            <TableColumn fx:id="colMonto" prefWidth="100.0" text="Monto" />
+            <TableColumn fx:id="colEstado" prefWidth="100.0" text="Estado" />
+            <TableColumn fx:id="colUsuario" prefWidth="120.0" text="Usuario" />
+            <TableColumn fx:id="colAcciones" prefWidth="120.0" text="Acciones" />
+         </columns>
+      </TableView>
+
+      <!-- Barra de estado -->
+      <ToolBar style="-fx-background-color: #a94fff;">
+         <items>
+            <Label fx:id="lblTotalValidaciones" text="Total validaciones: 0" textFill="WHITE">
+               <font>
+                  <Font name="System Bold Italic" size="13.0" />
+               </font></Label>
+            <Label fx:id="lblValidadas" text="Validadas: 0" textFill="WHITE">
+               <padding>
+                  <Insets left="10.0" />
+               </padding>
+               <font>
+                  <Font name="System Bold Italic" size="13.0" />
+               </font></Label>
+            <Label fx:id="lblRechazadas" text="Rechazadas: 0" textFill="WHITE">
+               <padding>
+                  <Insets left="10.0" />
+               </padding>
+               <font>
+                  <Font name="System Bold Italic" size="13.0" />
+               </font></Label>
+         </items>
+      </ToolBar>
+   </children>
+</VBox>

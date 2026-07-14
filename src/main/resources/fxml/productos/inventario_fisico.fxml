@@ -1,0 +1,98 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.*?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.text.*?>
+
+<VBox prefHeight="700.0" prefWidth="1000.0" xmlns="http://javafx.com/javafx/17.0.12" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.pos.puntoventaocr.controllers.InventarioFisicoController">
+   <children>
+      <!-- Título -->
+      <HBox alignment="CENTER_LEFT" prefHeight="60.0" style="-fx-background-color: #a94fff; -fx-padding: 15; -fx-text-fill: white">
+         <children>
+            <Label style="-fx-font-size: 18px; -fx-font-weight: bold;" text="Inventario Físico" textFill="WHITE">
+               <font>
+                  <Font name="System Bold Italic" size="13.0" />
+               </font></Label>
+            <Region HBox.hgrow="ALWAYS" />
+            <Button fx:id="btnNuevoConteo" onAction="#nuevoConteo" style="-fx-background-color: #007bff; -fx-text-fill: white;" text="Nuevo Conteo">
+               <HBox.margin>
+                  <Insets right="10.0" />
+               </HBox.margin></Button>
+            <Button fx:id="btnActualizar" onAction="#actualizarLista" style="-fx-background-color: #f1e3ff;" text="Actualizar" textFill="#220088" />
+         </children>
+      </HBox>
+
+      <!-- Panel de filtros -->
+      <HBox alignment="CENTER_LEFT" spacing="10.0" style="-fx-padding: 15; -fx-background-color: #a545ff;">
+         <children>
+            <Label style="-fx-font-weight: bold;" text="Filtros:" textFill="WHITE">
+               <font>
+                  <Font name="System Bold Italic" size="13.0" />
+               </font></Label>
+            <ComboBox fx:id="cmbCategoria" prefWidth="150.0" promptText="Categoría" style="-fx-background-color: #f1e3ff;" />
+            <TextField fx:id="txtBuscar" prefWidth="200.0" promptText="Buscar producto..." />
+            <Button fx:id="btnFiltrar" onAction="#aplicarFiltros" style="-fx-background-color: #8812ff; -fx-text-fill: white;" text="Filtrar" />
+            <Button fx:id="btnLimpiarFiltros" onAction="#limpiarFiltros" style="-fx-background-color: #f1e3ff;" text="Limpiar" textFill="#220088" />
+         </children>
+      </HBox>
+
+      <!-- Tabla de productos -->
+      <TableView fx:id="tablaProductos" style="-fx-background-color: white;" VBox.vgrow="ALWAYS">
+         <columns>
+            <TableColumn fx:id="colCodigo" prefWidth="100.0" text="Código" />
+            <TableColumn fx:id="colNombre" prefWidth="250.0" text="Producto" />
+            <TableColumn fx:id="colCategoria" prefWidth="120.0" text="Categoría" />
+            <TableColumn fx:id="colStockSistema" prefWidth="100.0" text="Stock Sistema" />
+            <TableColumn fx:id="colStockFisico" prefWidth="120.0" text="Conteo Físico" />
+            <TableColumn fx:id="colDiferencia" prefWidth="100.0" text="Diferencia" />
+            <TableColumn fx:id="colObservaciones" prefWidth="200.0" text="Observaciones" />
+            <TableColumn fx:id="colAcciones" prefWidth="100.0" text="Acciones" />
+         </columns>
+         <padding>
+            <Insets bottom="10.0" left="15.0" right="15.0" top="10.0" />
+         </padding>
+      </TableView>
+
+      <!-- Panel de resumen -->
+      <HBox alignment="CENTER" spacing="20.0" style="-fx-background-color: #f1e3ff; -fx-padding: 15;">
+         <children>
+            <VBox alignment="CENTER" spacing="5.0">
+               <children>
+                  <Label style="-fx-font-weight: bold;" text="Total Productos" textFill="#220088" />
+                  <Label fx:id="lblTotalProductos" style="-fx-font-size: 16px; -fx-font-weight: bold;" text="0" />
+               </children>
+            </VBox>
+            <Separator orientation="VERTICAL" />
+            <VBox alignment="CENTER" spacing="5.0">
+               <children>
+                  <Label style="-fx-font-weight: bold;" text="Productos Contados" textFill="#220088" />
+                  <Label fx:id="lblProductosContados" style="-fx-font-size: 16px; -fx-font-weight: bold; -fx-text-fill: green;" text="0" />
+               </children>
+            </VBox>
+            <Separator orientation="VERTICAL" />
+            <VBox alignment="CENTER" spacing="5.0">
+               <children>
+                  <Label style="-fx-font-weight: bold;" text="Con Diferencias" textFill="#220088" />
+                  <Label fx:id="lblConDiferencias" style="-fx-font-size: 16px; -fx-font-weight: bold; -fx-text-fill: red;" text="0" />
+               </children>
+            </VBox>
+            <Separator orientation="VERTICAL" />
+            <VBox alignment="CENTER" spacing="5.0">
+               <children>
+                  <Label style="-fx-font-weight: bold;" text="Progreso" textFill="#220088" />
+                  <ProgressBar fx:id="progressConteo" prefWidth="150.0" progress="0.0" />
+               </children>
+            </VBox>
+         </children>
+      </HBox>
+
+      <!-- Panel de acciones -->
+      <HBox alignment="CENTER_RIGHT" spacing="10.0" style="-fx-padding: 15; -fx-background-color: #a94fff;">
+         <children>
+            <Button fx:id="btnExportarCSV" onAction="#exportarCSV" style="-fx-background-color: #f1e3ff;" text="Exportar" textFill="#220088" />
+            <Button fx:id="btnAplicarAjustes" onAction="#aplicarAjustes" style="-fx-background-color: #dc3545; -fx-text-fill: white;" text="Aplicar Ajustes" />
+         </children>
+      </HBox>
+   </children>
+</VBox>

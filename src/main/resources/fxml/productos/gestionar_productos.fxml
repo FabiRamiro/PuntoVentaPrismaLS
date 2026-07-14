@@ -1,0 +1,179 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.*?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.image.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.text.*?>
+
+<VBox xmlns="http://javafx.com/javafx/17.0.12" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.pos.puntoventaocr.controllers.GestionarProductosController">
+   <children>
+      <!-- Título -->
+      <HBox alignment="CENTER_LEFT" style="-fx-background-color: #a94fff; -fx-padding: 15;">
+         <children>
+            <Label style="-fx-font-size: 20px; -fx-font-weight: bold;" text="Gestión de Productos" textFill="WHITE" />
+         </children>
+      </HBox>
+
+      <!-- Barra de herramientas -->
+      <ToolBar style="-fx-background-color: #a545ff;">
+         <items>
+            <Button fx:id="btnNuevo" onAction="#nuevoProducto" style="-fx-background-color: #8812ff; -fx-text-fill: white;" text="Nuevo Producto" />
+            <Button fx:id="btnEditar" disable="true" onAction="#editarProducto" style="-fx-background-color: #007bff; -fx-text-fill: white;" text="Editar" />
+            <Button fx:id="btnEliminar" disable="true" onAction="#eliminarProducto" style="-fx-background-color: #dc3545; -fx-text-fill: white;" text="Eliminar" />
+            <Button fx:id="btnActualizar" onAction="#actualizarLista" style="-fx-background-color: #f1e3ff;" text="Actualizar">
+               <padding>
+                  <Insets bottom="5.0" left="10.0" right="10.0" top="5.0" />
+               </padding></Button>
+            <Label text="Buscar: " textFill="WHITE">
+               <font>
+                  <Font name="System Bold Italic" size="13.0" />
+               </font></Label>
+            <TextField fx:id="txtBuscar" prefWidth="200.0" promptText="Nombre, código o marca..." />
+            <ComboBox fx:id="cmbCategoria" prefWidth="150.0" promptText="Todas las categorías" style="-fx-background-color: #f1e3ff;" />
+            <ComboBox fx:id="cmbEstado" prefWidth="120.0" promptText="Todos" style="-fx-background-color: #f1e3ff;" />
+         </items>
+      </ToolBar>
+
+      <!-- Contenido principal -->
+      <SplitPane dividerPositions="0.75" VBox.vgrow="ALWAYS">
+         <items>
+            <!-- Lista de productos -->
+            <VBox style="-fx-background-color: #a94fff;">
+               <children>
+                  <Label style="-fx-font-weight: bold; -fx-padding: 10;" text="Lista de Productos" textFill="WHITE" />
+                  <TableView fx:id="tablaProductos" VBox.vgrow="ALWAYS">
+                     <columns>
+                        <TableColumn fx:id="colCodigo" prefWidth="100.0" text="Código" />
+                        <TableColumn fx:id="colNombre" prefWidth="200.0" text="Nombre" />
+                        <TableColumn fx:id="colCategoria" prefWidth="120.0" text="Categoría" />
+                        <TableColumn fx:id="colMarca" prefWidth="100.0" text="Marca" />
+                        <TableColumn fx:id="colPrecio" prefWidth="100.0" text="Precio" />
+                        <TableColumn fx:id="colStock" prefWidth="80.0" text="Stock" />
+                        <TableColumn fx:id="colEstado" prefWidth="100.0" text="Estado" />
+                     </columns>
+                     <columnResizePolicy>
+                        <TableView fx:constant="CONSTRAINED_RESIZE_POLICY" />
+                     </columnResizePolicy>
+                  </TableView>
+               </children>
+            </VBox>
+
+            <!-- Panel de detalles -->
+            <VBox style="-fx-background-color: #a94fff; -fx-padding: 15;">
+               <children>
+                  <Label style="-fx-font-weight: bold; -fx-font-size: 14px;" text="Detalles del Producto" textFill="WHITE" />
+                  <Separator />
+
+                  <ScrollPane fitToWidth="true" VBox.vgrow="ALWAYS">
+                     <content>
+                        <VBox fx:id="panelDetalles" spacing="10.0" style="-fx-background-color: #8812ff;">
+                           <children>
+                              <!-- Imagen del producto -->
+                              <VBox alignment="CENTER" spacing="5.0">
+                                 <children>
+                                    <Label style="-fx-font-weight: bold;" text="Imagen" textFill="WHITE" />
+                                    <ImageView fx:id="imgProducto" fitHeight="120.0" fitWidth="120.0" pickOnBounds="true" preserveRatio="true" style="-fx-background-color: white; -fx-border-color: #dee2e6;" />
+                                 </children>
+                                 <VBox.margin>
+                                    <Insets />
+                                 </VBox.margin>
+                              </VBox>
+
+                              <!-- Información básica -->
+                              <VBox spacing="5.0">
+                                 <children>
+                                    <Label style="-fx-font-weight: bold;" text="Información Básica" textFill="WHITE" />
+                                    <Label fx:id="lblCodigo" text="Código: -" textFill="WHITE" />
+                                    <Label fx:id="lblNombre" text="Nombre: -" textFill="WHITE" />
+                                    <Label fx:id="lblDescripcion" text="Descripción: -" textFill="WHITE" wrapText="true" />
+                                    <Label fx:id="lblCategoria" text="Categoría: -" textFill="WHITE" />
+                                    <Label fx:id="lblMarca" text="Marca: -" textFill="WHITE" />
+                                 </children>
+                                 <VBox.margin>
+                                    <Insets left="10.0" right="10.0" />
+                                 </VBox.margin>
+                              </VBox>
+
+                              <!-- Precios e inventario -->
+                              <VBox spacing="5.0">
+                                 <children>
+                                    <Label style="-fx-font-weight: bold;" text="Precios e Inventario" textFill="WHITE" />
+                                    <Label fx:id="lblPrecioCompra" text="Precio Compra: -" textFill="WHITE" />
+                                    <Label fx:id="lblPrecioVenta" text="Precio Venta: -" textFill="WHITE" />
+                                    <Label fx:id="lblStock" text="Stock: -" textFill="WHITE" />
+                                    <Label fx:id="lblStockMinimo" text="Stock Mínimo: -" textFill="WHITE" />
+                                    <Label fx:id="lblUnidadMedida" text="Unidad: -" textFill="WHITE" />
+                                 </children>
+                                 <VBox.margin>
+                                    <Insets left="10.0" right="10.0" />
+                                 </VBox.margin>
+                              </VBox>
+
+                              <!-- Estado y fechas -->
+                              <VBox spacing="5.0">
+                                 <children>
+                                    <Label style="-fx-font-weight: bold;" text="Estado y Fechas" textFill="WHITE" />
+                                    <Label fx:id="lblEstado" text="Estado: -" textFill="WHITE" />
+                                    <Label fx:id="lblFechaCreacion" text="Creado: -" textFill="WHITE" />
+                                    <Label fx:id="lblFechaModificacion" text="Modificado: -" textFill="WHITE" />
+                                 </children>
+                                 <VBox.margin>
+                                    <Insets left="10.0" right="10.0" />
+                                 </VBox.margin>
+                              </VBox>
+
+                              <!-- Acciones rápidas -->
+                              <VBox spacing="10.0" style="-fx-alignment: center;">
+                                 <children>
+                                    <Label style="-fx-font-weight: bold;" text="Acciones Rápidas" textFill="WHITE" />
+                                    <Button fx:id="btnAjustarStock" onAction="#ajustarStock" prefWidth="150.0" style="-fx-background-color: #efd9ff; -fx-alignment: center;" text="Ajustar Stock" textFill="#220088">
+                                       <VBox.margin>
+                                          <Insets />
+                                       </VBox.margin></Button>
+                                    <Button fx:id="btnCambiarPrecios" onAction="#cambiarPrecios" prefWidth="150.0" style="-fx-background-color: #efd9ff;" text="Cambiar Precios" textFill="#220088" />
+                                    <Button fx:id="btnDuplicar" onAction="#duplicarProducto" prefWidth="150.0" style="-fx-background-color: #efd9ff;" text="Duplicar Producto" textFill="#220088" />
+                                 </children>
+                                 <VBox.margin>
+                                    <Insets bottom="10.0" left="10.0" right="10.0" />
+                                 </VBox.margin>
+                              </VBox>
+                           </children>
+                        </VBox>
+                     </content>
+                  </ScrollPane>
+               </children>
+            </VBox>
+         </items>
+      </SplitPane>
+
+      <!-- Barra de estado -->
+      <ToolBar style="-fx-background-color: #a94fff;">
+         <items>
+            <Label fx:id="lblTotalProductos" text="Total productos: 0" textFill="WHITE">
+               <font>
+                  <Font name="System Bold Italic" size="13.0" />
+               </font></Label>
+            <Label fx:id="lblProductosActivos" text="Activos: 0" textFill="WHITE">
+               <font>
+                  <Font name="System Bold Italic" size="13.0" />
+               </font>
+               <padding>
+                  <Insets left="10.0" />
+               </padding></Label>
+            <Label fx:id="lblBajoStock" text="Bajo stock: 0" textFill="WHITE">
+               <font>
+                  <Font name="System Bold Italic" size="13.0" />
+               </font>
+               <padding>
+                  <Insets left="10.0" />
+               </padding></Label>
+            <Region HBox.hgrow="ALWAYS" />
+            <Label fx:id="lblEstadoCarga" text="Listo" textFill="WHITE">
+               <font>
+                  <Font name="System Bold Italic" size="13.0" />
+               </font></Label>
+         </items>
+      </ToolBar>
+   </children>
+</VBox>

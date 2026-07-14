@@ -1,0 +1,95 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.*?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.text.*?>
+
+<VBox xmlns="http://javafx.com/javafx/17.0.12" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.pos.puntoventaocr.controllers.ReporteVentasController">
+   <children>
+      <!-- Título -->
+      <HBox alignment="CENTER_LEFT" style="-fx-background-color: #a94fff; -fx-padding: 15;">
+         <children>
+            <Label style="-fx-font-size: 20px; -fx-font-weight: bold;" text="Reporte de Ventas" textFill="WHITE" />
+         </children>
+      </HBox>
+
+      <!-- Filtros -->
+      <ToolBar style="-fx-background-color: #a545ff;">
+         <items>
+            <Label text="Desde:" textFill="WHITE">
+               <font>
+                  <Font name="System Bold Italic" size="13.0" />
+               </font></Label>
+            <DatePicker fx:id="dpFechaDesde" />
+            <Label text="Hasta:" textFill="WHITE">
+               <font>
+                  <Font name="System Bold Italic" size="13.0" />
+               </font></Label>
+            <DatePicker fx:id="dpFechaHasta" />
+            <Label text="Usuario:" textFill="WHITE">
+               <font>
+                  <Font name="System Bold Italic" size="13.0" />
+               </font></Label>
+            <ComboBox fx:id="cmbUsuario" prefWidth="150.0" />
+            <Button fx:id="btnGenerar" onAction="#generarReporte" style="-fx-background-color: #8812ff; -fx-text-fill: white;" text="Generar Reporte" />
+            <Button fx:id="btnExportar" onAction="#exportarReporte" style="-fx-background-color: #f1e3ff;" text="Exportar PDF" textFill="#220065" />
+         </items>
+         <VBox.margin>
+            <Insets />
+         </VBox.margin>
+      </ToolBar>
+
+      <!-- Resumen -->
+      <GridPane hgap="20.0" style="-fx-padding: 15; -fx-background-color: #f1e3ff;">
+         <columnConstraints>
+            <ColumnConstraints hgrow="ALWAYS" />
+            <ColumnConstraints hgrow="ALWAYS" />
+            <ColumnConstraints hgrow="ALWAYS" />
+            <ColumnConstraints hgrow="ALWAYS" />
+         </columnConstraints>
+         <children>
+            <VBox alignment="CENTER" GridPane.columnIndex="0">
+               <children>
+                  <Label style="-fx-font-weight: bold;" text="Total Ventas" textFill="#220064" />
+                  <Label fx:id="lblTotalVentas" style="-fx-font-size: 18px; -fx-text-fill: #007bff;" text="0" />
+               </children>
+            </VBox>
+            <VBox alignment="CENTER" GridPane.columnIndex="1">
+               <children>
+                  <Label style="-fx-font-weight: bold;" text="Monto Total" textFill="#220065" />
+                  <Label fx:id="lblMontoTotal" style="-fx-font-size: 18px; -fx-text-fill: #28a745;" text="0.00" />
+               </children>
+            </VBox>
+            <VBox alignment="CENTER" GridPane.columnIndex="2">
+               <children>
+                  <Label style="-fx-font-weight: bold;" text="Promedio Diario" textFill="#220065" />
+                  <Label fx:id="lblPromedioDiario" style="-fx-font-size: 18px; -fx-text-fill: #ffc107;" text="0.00" />
+               </children>
+            </VBox>
+            <VBox alignment="CENTER" GridPane.columnIndex="3">
+               <children>
+                  <Label style="-fx-font-weight: bold;" text="Ticket Promedio" textFill="#220065" />
+                  <Label fx:id="lblTicketPromedio" style="-fx-font-size: 18px; -fx-text-fill: #6c757d;" text="0.00" />
+               </children>
+            </VBox>
+         </children>
+         <rowConstraints>
+            <RowConstraints />
+         </rowConstraints>
+      </GridPane>
+
+      <!-- Tabla de ventas -->
+      <TableView fx:id="tablaReporte" style="-fx-background-color: #f1e3ff;" VBox.vgrow="ALWAYS">
+         <columns>
+            <TableColumn fx:id="colFecha" prefWidth="120.0" text="Fecha" />
+            <TableColumn fx:id="colNumero" prefWidth="100.0" text="Número" />
+            <TableColumn fx:id="colCliente" prefWidth="200.0" text="Cliente" />
+            <TableColumn fx:id="colUsuario" prefWidth="120.0" text="Usuario" />
+            <TableColumn fx:id="colSubtotal" prefWidth="100.0" text="Subtotal" />
+            <TableColumn fx:id="colIva" prefWidth="100.0" text="IVA" />
+            <TableColumn fx:id="colTotal" prefWidth="100.0" text="Total" />
+         </columns>
+      </TableView>
+   </children>
+</VBox>

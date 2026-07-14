@@ -1,0 +1,93 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.*?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.text.*?>
+
+<DialogPane style="-fx-background-color: #a94fff;" xmlns="http://javafx.com/javafx/17.0.12" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.pos.puntoventaocr.controllers.AjustarStockController">
+   <header>
+      <Label style="-fx-font-size: 16px; -fx-font-weight: bold;" text="Ajustar Stock" textFill="WHITE">
+         <padding>
+            <Insets left="10.0" top="10.0" />
+         </padding></Label>
+   </header>
+
+   <content>
+      <VBox prefWidth="400.0" spacing="15.0">
+         <padding>
+            <Insets bottom="20.0" left="20.0" right="20.0" top="20.0" />
+         </padding>
+
+         <!-- Información del producto -->
+         <VBox spacing="10.0">
+            <children>
+               <Label text="Producto Seleccionado" textFill="WHITE">
+                  <font>
+                     <Font name="System Bold Italic" size="13.0" />
+                  </font></Label>
+               <Separator />
+               <Label fx:id="lblProducto" text="Nombre del producto" textFill="WHITE">
+                  <font>
+                     <Font name="System Bold Italic" size="14.0" />
+                  </font></Label>
+               <Label fx:id="lblStockActual" style="-fx-font-size: 12px; -fx-text-fill: #6c757d;" text="Stock actual: 0" textFill="WHITE" />
+            </children>
+         </VBox>
+
+         <!-- Tipo de ajuste -->
+         <VBox spacing="10.0">
+            <children>
+               <Label text="Tipo de Ajuste" textFill="WHITE">
+                  <font>
+                     <Font name="System Bold Italic" size="13.0" />
+                  </font></Label>
+               <Separator />
+               <RadioButton fx:id="rbEntrada" selected="true" text="Entrada de mercancía (+)" textFill="WHITE">
+                  <font>
+                     <Font name="System Italic" size="13.0" />
+                  </font></RadioButton>
+               <RadioButton fx:id="rbSalida" text="Salida de mercancía (-)" textFill="WHITE">
+                  <font>
+                     <Font name="System Italic" size="13.0" />
+                  </font></RadioButton>
+               <RadioButton fx:id="rbAjuste" text="Ajuste de inventario (establecer cantidad exacta)" textFill="WHITE">
+                  <font>
+                     <Font name="System Italic" size="13.0" />
+                  </font></RadioButton>
+            </children>
+         </VBox>
+
+         <!-- Cantidad -->
+         <VBox spacing="10.0">
+            <children>
+               <Label text="Cantidad" textFill="WHITE">
+                  <font>
+                     <Font name="System Bold Italic" size="13.0" />
+                  </font></Label>
+               <Separator />
+               <TextField fx:id="txtCantidad" promptText="Ingrese la cantidad" />
+               <Label fx:id="lblNuevoStock" text="Nuevo stock: 0" textFill="#00ff2b" />
+            </children>
+         </VBox>
+
+         <!-- Motivo -->
+         <VBox spacing="10.0">
+            <children>
+               <Label text="Motivo del Ajuste" textFill="WHITE">
+                  <font>
+                     <Font name="System Bold Italic" size="13.0" />
+                  </font></Label>
+               <Separator />
+               <ComboBox fx:id="cmbMotivo" prefWidth="350.0" promptText="Seleccionar motivo" style="-fx-background-color: #f1e3ff;" />
+               <TextArea fx:id="txtObservaciones" prefRowCount="3" promptText="Observaciones adicionales (opcional)" />
+            </children>
+         </VBox>
+      </VBox>
+   </content>
+
+   <buttonTypes>
+      <ButtonType fx:constant="OK" />
+      <ButtonType fx:constant="CANCEL" />
+   </buttonTypes>
+</DialogPane>

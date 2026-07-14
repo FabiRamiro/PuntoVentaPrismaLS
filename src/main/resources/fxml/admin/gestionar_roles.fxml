@@ -1,0 +1,175 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.*?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.text.*?>
+
+<VBox prefHeight="700.0" prefWidth="1000.0" xmlns="http://javafx.com/javafx/17.0.12" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.pos.puntoventaocr.controllers.GestionarRolesController">
+   <children>
+      <!-- Título -->
+      <HBox alignment="CENTER_LEFT" prefHeight="60.0" style="-fx-background-color: #a94fff;">
+         <children>
+            <Label style="-fx-font-size: 20px; -fx-font-weight: bold;" text="Gestionar Roles y Permisos" textFill="WHITE">
+               <font>
+                  <Font name="System Bold Italic" size="13.0" />
+               </font>
+               <padding>
+                  <Insets left="15.0" />
+               </padding></Label>
+         </children>
+      </HBox>
+
+      <!-- Contenido principal -->
+      <HBox spacing="15.0" style="-fx-background-color: #a94fff;" VBox.vgrow="ALWAYS">
+         <children>
+            <!-- Formulario de rol -->
+            <VBox prefWidth="400.0" spacing="15.0">
+               <children>
+                  <Label style="-fx-font-weight: bold; -fx-font-size: 14px;" text="Información del Rol" textFill="WHITE">
+                     <font>
+                        <Font name="System Bold Italic" size="13.0" />
+                     </font></Label>
+
+                  <VBox spacing="10.0">
+                     <children>
+                        <VBox spacing="5.0">
+                           <children>
+                              <Label text="Nombre del Rol:" textFill="WHITE">
+                                 <font>
+                                    <Font name="System Bold Italic" size="13.0" />
+                                 </font></Label>
+                              <TextField fx:id="txtNombreRol" prefWidth="350.0" promptText="Ej: Supervisor" />
+                           </children>
+                        </VBox>
+
+                        <VBox spacing="5.0">
+                           <children>
+                              <Label text="Descripción:" textFill="WHITE">
+                                 <font>
+                                    <Font name="System Bold Italic" size="13.0" />
+                                 </font></Label>
+                              <TextArea fx:id="txtDescripcion" prefHeight="80.0" prefWidth="350.0" promptText="Descripción del rol y sus responsabilidades..." wrapText="true" />
+                           </children>
+                        </VBox>
+
+                        <CheckBox fx:id="chkActivo" selected="true" text="Rol Activo" textFill="WHITE">
+                           <font>
+                              <Font name="System Bold Italic" size="13.0" />
+                           </font></CheckBox>
+                     </children>
+                  </VBox>
+
+                  <Separator />
+
+                  <!-- Permisos -->
+                  <VBox spacing="10.0">
+                     <children>
+                        <Label style="-fx-font-weight: bold; -fx-font-size: 14px;" text="Permisos del Rol" textFill="WHITE">
+                           <font>
+                              <Font name="System Bold Italic" size="13.0" />
+                           </font></Label>
+
+                        <GridPane hgap="10.0" vgap="8.0">
+                           <columnConstraints>
+                              <ColumnConstraints hgrow="SOMETIMES" />
+                              <ColumnConstraints hgrow="SOMETIMES" />
+                           </columnConstraints>
+                           <children>
+                              <CheckBox fx:id="chkVentas" text="Gestión de Ventas" textFill="WHITE" GridPane.columnIndex="0" GridPane.rowIndex="0">
+                                 <font>
+                                    <Font name="System Italic" size="13.0" />
+                                 </font></CheckBox>
+                              <CheckBox fx:id="chkProductos" text="Gestión de Productos" textFill="WHITE" GridPane.columnIndex="1" GridPane.rowIndex="0">
+                                 <font>
+                                    <Font name="System Italic" size="13.0" />
+                                 </font></CheckBox>
+                              <CheckBox fx:id="chkInventario" text="Control de Inventario" textFill="WHITE" GridPane.columnIndex="0" GridPane.rowIndex="1">
+                                 <font>
+                                    <Font name="System Italic" size="13.0" />
+                                 </font></CheckBox>
+                              <CheckBox fx:id="chkReportes" text="Acceso a Reportes" textFill="WHITE" GridPane.columnIndex="1" GridPane.rowIndex="1">
+                                 <font>
+                                    <Font name="System Italic" size="13.0" />
+                                 </font></CheckBox>
+                              <CheckBox fx:id="chkUsuarios" text="Gestión de Usuarios" textFill="WHITE" GridPane.columnIndex="0" GridPane.rowIndex="2">
+                                 <font>
+                                    <Font name="System Italic" size="13.0" />
+                                 </font></CheckBox>
+                              <CheckBox fx:id="chkConfiguracion" text="Configuración Sistema" textFill="WHITE" GridPane.columnIndex="1" GridPane.rowIndex="2">
+                                 <font>
+                                    <Font name="System Italic" size="13.0" />
+                                 </font></CheckBox>
+                              <CheckBox fx:id="chkOCR" text="Módulo OCR" textFill="WHITE" GridPane.columnIndex="0" GridPane.rowIndex="3">
+                                 <font>
+                                    <Font name="System Italic" size="13.0" />
+                                 </font></CheckBox>
+                              <CheckBox fx:id="chkDevoluciones" text="Gestión Devoluciones" textFill="WHITE" GridPane.columnIndex="1" GridPane.rowIndex="3">
+                                 <font>
+                                    <Font name="System Italic" size="13.0" />
+                                 </font></CheckBox>
+                           </children>
+                           <rowConstraints>
+                              <RowConstraints />
+                              <RowConstraints />
+                              <RowConstraints />
+                              <RowConstraints />
+                           </rowConstraints>
+                        </GridPane>
+                     </children>
+                  </VBox>
+
+                  <Separator />
+
+                  <!-- Botones -->
+                  <HBox spacing="10.0">
+                     <children>
+                        <Button fx:id="btnGuardar" onAction="#guardarRol" prefWidth="100.0" style="-fx-background-color: #8812ff; -fx-text-fill: white;" text="Crear Rol" />
+                        <Button fx:id="btnEliminar" disable="true" onAction="#eliminarRol" prefWidth="100.0" style="-fx-background-color: #dc3545; -fx-text-fill: white;" text="Eliminar" />
+                        <Button fx:id="btnLimpiar" onAction="#limpiarFormulario" prefWidth="100.0" style="-fx-background-color: #f1e3ff;" text="Limpiar" textFill="#220065" />
+                     </children>
+                  </HBox>
+               </children>
+               <HBox.margin>
+                  <Insets />
+               </HBox.margin>
+               <padding>
+                  <Insets left="20.0" />
+               </padding>
+            </VBox>
+
+            <Separator orientation="VERTICAL" />
+
+            <!-- Tabla de roles -->
+            <VBox spacing="10.0" HBox.hgrow="ALWAYS">
+               <children>
+                  <Label style="-fx-font-weight: bold; -fx-font-size: 14px;" text="Roles Existentes" textFill="WHITE">
+                     <font>
+                        <Font name="System Bold Italic" size="13.0" />
+                     </font></Label>
+
+                  <TableView fx:id="tablaRoles" VBox.vgrow="ALWAYS">
+                     <columns>
+                        <TableColumn fx:id="colNombre" prefWidth="150.0" text="Nombre del Rol" />
+                        <TableColumn fx:id="colDescripcion" prefWidth="200.0" text="Descripción" />
+                        <TableColumn fx:id="colEstado" prefWidth="100.0" text="Estado" />
+                        <TableColumn fx:id="colPermisos" prefWidth="200.0" text="Permisos" />
+                     </columns>
+                  </TableView>
+
+                  <Label style="-fx-font-size: 12px; -fx-text-fill: gray;" text="Seleccione un rol de la tabla para editarlo. Los roles del sistema (ADMINISTRADOR, GERENTE, CAJERO) no pueden ser eliminados." textFill="WHITE" wrapText="true">
+                     <font>
+                        <Font name="System Bold Italic" size="13.0" />
+                     </font>
+                     <VBox.margin>
+                        <Insets bottom="5.0" />
+                     </VBox.margin></Label>
+               </children>
+               <padding>
+                  <Insets right="10.0" />
+               </padding>
+            </VBox>
+         </children>
+      </HBox>
+   </children>
+</VBox>

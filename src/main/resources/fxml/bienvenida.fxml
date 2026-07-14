@@ -1,0 +1,68 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.*?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.text.*?>
+
+<VBox alignment="CENTER" spacing="30.0" style="-fx-background-color: #A94FFF;" xmlns="http://javafx.com/javafx/17.0.12" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.pos.puntoventaocr.controllers.BienvenidaController">
+   <children>
+      <!-- Logo/Icono principal -->
+      <VBox alignment="CENTER" spacing="10.0">
+         <children>
+            <Label style="-fx-font-size: 48px; -fx-text-fill: #007bff;" text="🏪" />
+            <Label alignment="CENTER" contentDisplay="CENTER" text="Sistema POS OCR" textAlignment="CENTER" textFill="WHITE">
+               <font>
+                  <Font name="System Bold" size="28.0" />
+               </font></Label>
+            <Label alignment="CENTER" contentDisplay="CENTER" text="Punto de Venta con Validación OCR" textAlignment="CENTER" textFill="#efd9ff">
+               <font>
+                  <Font name="System Bold Italic" size="13.0" />
+               </font></Label>
+         </children>
+      </VBox>
+
+      <!-- Información del usuario -->
+      <VBox alignment="CENTER" spacing="15.0" style="-fx-background-color: white; -fx-background-radius: 10; -fx-effect: dropshadow(three-pass-box, rgba(0,0,0,0.1), 10, 0, 0, 2);">
+         <children>
+            <Label text="¡Bienvenido al Sistema!" textFill="#3e009a">
+               <font>
+                  <Font name="System Bold" size="18.0" />
+               </font></Label>
+            <Label fx:id="lblBienvenidaUsuario" text="Usuario: [Nombre]" textFill="#9f6fff">
+               <font>
+                  <Font name="System Bold Italic" size="16.0" />
+               </font></Label>
+            <Label fx:id="lblBienvenidaRol" text="Rol: [Rol]" textFill="#9f6fff">
+               <font>
+                  <Font name="System Bold Italic" size="14.0" />
+               </font></Label>
+            <Label fx:id="lblBienvenidaFecha" text="Sesión iniciada: [Fecha]" textFill="#9f6fff">
+               <font>
+                  <Font name="System Bold Italic" size="14.0" />
+               </font></Label>
+         </children>
+         <padding>
+            <Insets bottom="20.0" left="30.0" right="30.0" top="20.0" />
+         </padding>
+      </VBox>
+
+      <!-- Información del sistema -->
+      <VBox alignment="CENTER" spacing="10.0">
+         <children>
+            <Separator prefWidth="200.0" />
+            <Label text="Para comenzar, seleccione una opción del menú superior" textFill="WHITE">
+               <font>
+                  <Font name="System Bold" size="13.0" />
+               </font></Label>
+            <Label text="Sistema POS OCR v1.0 - © 2025" textFill="WHITE">
+               <font>
+                  <Font name="System Italic" size="10.0" />
+               </font></Label>
+         </children>
+      </VBox>
+   </children>
+   <padding>
+      <Insets bottom="40.0" left="40.0" right="40.0" top="40.0" />
+   </padding>
+</VBox>

@@ -1,0 +1,56 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.*?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.text.*?>
+
+<VBox xmlns="http://javafx.com/javafx/17.0.12" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.pos.puntoventaocr.controllers.AlertasStockController">
+   <children>
+      <!-- Título -->
+      <HBox alignment="CENTER_LEFT" style="-fx-background-color: #a94fff;">
+         <children>
+            <Label style="-fx-font-size: 20px; -fx-font-weight: bold;" text="Alertas de Stock" textFill="WHITE">
+               <HBox.margin>
+                  <Insets left="15.0" top="10.0" />
+               </HBox.margin></Label>
+         </children>
+      </HBox>
+
+      <!-- Filtros -->
+      <ToolBar style="-fx-background-color: a545ff;">
+         <items>
+            <Label text="Categoría:" textFill="WHITE">
+               <font>
+                  <Font name="System Bold Italic" size="13.0" />
+               </font></Label>
+            <ComboBox fx:id="cmbCategoria" prefWidth="150.0" style="-fx-background-color: #f1e3ff;" />
+            <Button fx:id="btnActualizar" onAction="#actualizarAlertas" style="-fx-background-color: #8812ff;" text="Actualizar" textFill="WHITE" />
+         </items>
+      </ToolBar>
+
+      <!-- Tabla de productos con bajo stock -->
+      <TableView fx:id="tablaAlertas" VBox.vgrow="ALWAYS">
+         <columns>
+            <TableColumn fx:id="colCodigo" prefWidth="100.0" text="Código" />
+            <TableColumn fx:id="colNombre" prefWidth="200.0" text="Producto" />
+            <TableColumn fx:id="colCategoria" prefWidth="120.0" text="Categoría" />
+            <TableColumn fx:id="colStockActual" prefWidth="100.0" text="Stock Actual" />
+            <TableColumn fx:id="colStockMinimo" prefWidth="100.0" text="Stock Mínimo" />
+            <TableColumn fx:id="colNivelAlerta" prefWidth="100.0" text="Nivel" />
+            <TableColumn fx:id="colAcciones" prefWidth="120.0" text="Acciones" />
+         </columns>
+      </TableView>
+
+      <!-- Barra de estado -->
+      <ToolBar style="-fx-background-color: #a94fff;">
+         <items>
+            <Label fx:id="lblTotalAlertas" text="Productos en alerta: 0" textFill="WHITE" />
+            <Separator orientation="VERTICAL" />
+            <Label fx:id="lblCriticos" text="Críticos: 0" textFill="WHITE" />
+            <Separator orientation="VERTICAL" />
+            <Label fx:id="lblBajos" text="Bajos: 0" textFill="WHITE" />
+         </items>
+      </ToolBar>
+   </children>
+</VBox>

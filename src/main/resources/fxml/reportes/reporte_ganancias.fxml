@@ -1,0 +1,145 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.text.*?>
+
+<VBox prefHeight="700.0" prefWidth="1000.0" xmlns="http://javafx.com/javafx/17.0.12" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.pos.puntoventaocr.controllers.ReporteGananciasController">
+   <children>
+      <!-- Título -->
+      <HBox alignment="CENTER_LEFT" prefHeight="60.0" style="-fx-background-color: #a94fff; -fx-padding: 15;">
+         <children>
+            <Label style="-fx-font-size: 20px; -fx-font-weight: bold;" text="Reporte de Ganancias" textFill="WHITE" />
+         </children>
+      </HBox>
+
+      <!-- Filtros -->
+      <VBox spacing="10.0" style="-fx-padding: 15; -fx-background-color: #a545ff;">
+         <children>
+            <Label style="-fx-font-weight: bold;" text="Filtros de Búsqueda" textFill="WHITE" />
+            <HBox alignment="CENTER_LEFT" spacing="15.0">
+               <children>
+                  <VBox spacing="5.0">
+                     <children>
+                        <Label text="Fecha Desde:" textFill="WHITE">
+                           <font>
+                              <Font name="System Bold Italic" size="13.0" />
+                           </font></Label>
+                        <DatePicker fx:id="dpFechaDesde" prefWidth="150.0" style="-fx-background-color: #f1e3ff;" />
+                     </children>
+                  </VBox>
+                  <VBox spacing="5.0">
+                     <children>
+                        <Label text="Fecha Hasta:" textFill="WHITE">
+                           <font>
+                              <Font name="System Bold Italic" size="13.0" />
+                           </font></Label>
+                        <DatePicker fx:id="dpFechaHasta" prefWidth="150.0" style="-fx-background-color: #f1e3ff;" />
+                     </children>
+                  </VBox>
+                  <VBox spacing="5.0">
+                     <children>
+                        <Label text="Método de Pago:" textFill="WHITE">
+                           <font>
+                              <Font name="System Bold Italic" size="13.0" />
+                           </font></Label>
+                        <ComboBox fx:id="cmbMetodoPago" prefWidth="150.0" style="-fx-background-color: #f1e3ff;" />
+                     </children>
+                  </VBox>
+                  <VBox spacing="5.0">
+                     <children>
+                        <Label text=" " />
+                        <HBox spacing="10.0">
+                           <children>
+                              <Button fx:id="btnGenerar" onAction="#generarReporte" style="-fx-background-color: #8812ff; -fx-text-fill: white;" text="Generar Reporte" />
+                              <Button fx:id="btnExportar" onAction="#exportarReporte" style="-fx-background-color: #f1e3ff; -fx-text-fill: black;" text="Exportar PDF" />
+                           </children>
+                        </HBox>
+                     </children>
+                  </VBox>
+               </children>
+            </HBox>
+         </children>
+      </VBox>
+
+      <Separator />
+
+      <!-- Resumen de Ganancias -->
+      <VBox spacing="10.0" style="-fx-padding: 15; -fx-background-color: #f1e3ff;">
+         <children>
+            <Label style="-fx-font-weight: bold; -fx-font-size: 14px;" text="Resumen de Ganancias" textFill="#5100f2" />
+            <GridPane hgap="30.0" vgap="10.0">
+               <columnConstraints>
+                  <ColumnConstraints hgrow="SOMETIMES" />
+                  <ColumnConstraints hgrow="SOMETIMES" />
+                  <ColumnConstraints hgrow="SOMETIMES" />
+               </columnConstraints>
+               <rowConstraints>
+                  <RowConstraints vgrow="SOMETIMES" />
+                  <RowConstraints vgrow="SOMETIMES" />
+               </rowConstraints>
+               <children>
+                  <!-- Primera fila -->
+                  <VBox spacing="5.0" GridPane.columnIndex="0" GridPane.rowIndex="0">
+                     <children>
+                        <Label style="-fx-font-weight: bold;" text="Total de Ventas" textFill="#220065" />
+                        <Label fx:id="lblTotalVentas" style="-fx-font-size: 18px; -fx-text-fill: #007bff;" text="0" />
+                     </children>
+                  </VBox>
+                  <VBox spacing="5.0" GridPane.columnIndex="1" GridPane.rowIndex="0">
+                     <children>
+                        <Label style="-fx-font-weight: bold;" text="Ingresos Brutos" textFill="#220065" />
+                        <Label fx:id="lblIngresosBrutos" style="-fx-font-size: 18px; -fx-text-fill: #007bff;" text="0.00" />
+                     </children>
+                  </VBox>
+                  <VBox spacing="5.0" GridPane.columnIndex="2" GridPane.rowIndex="0">
+                     <children>
+                        <Label style="-fx-font-weight: bold;" text="Costo de Mercancía" textFill="#220065" />
+                        <Label fx:id="lblCostoMercancia" style="-fx-font-size: 18px; -fx-text-fill: #dc3545;" text="0.00" />
+                     </children>
+                  </VBox>
+
+                  <!-- Segunda fila -->
+                  <VBox spacing="5.0" GridPane.columnIndex="0" GridPane.rowIndex="1">
+                     <children>
+                        <Label style="-fx-font-weight: bold;" text="Ganancia Neta" textFill="#220065" />
+                        <Label fx:id="lblGananciaNeta" style="-fx-font-size: 18px; -fx-text-fill: #28a745;" text="0.00" />
+                     </children>
+                  </VBox>
+                  <VBox spacing="5.0" GridPane.columnIndex="1" GridPane.rowIndex="1">
+                     <children>
+                        <Label style="-fx-font-weight: bold;" text="Margen de Ganancia" textFill="#220065" />
+                        <Label fx:id="lblMargenGanancia" style="-fx-font-size: 18px; -fx-text-fill: #ffc107;" text="0.0%" />
+                     </children>
+                  </VBox>
+                  <VBox spacing="5.0" GridPane.columnIndex="2" GridPane.rowIndex="1">
+                     <children>
+                        <Label style="-fx-font-weight: bold;" text="Ganancia Diaria Promedio" textFill="#220065" />
+                        <Label fx:id="lblGananciaDiaria" style="-fx-font-size: 18px; -fx-text-fill: #17a2b8;" text="0.00" />
+                     </children>
+                  </VBox>
+               </children>
+            </GridPane>
+         </children>
+      </VBox>
+
+      <Separator />
+
+      <!-- Tabla de Detalle Diario -->
+      <VBox style="-fx-padding: 15; -fx-background-color: #a94fff;" VBox.vgrow="ALWAYS">
+         <children>
+            <Label style="-fx-font-weight: bold; -fx-font-size: 14px;" text="Detalle Diario de Ganancias" textFill="WHITE" />
+            <TableView fx:id="tablaGanancias" style="-fx-background-color: #f1e3ff;" VBox.vgrow="ALWAYS">
+               <columns>
+                  <TableColumn fx:id="colFecha" prefWidth="100.0" text="Fecha" />
+                  <TableColumn fx:id="colVentas" prefWidth="80.0" text="Ventas" />
+                  <TableColumn fx:id="colIngresos" prefWidth="120.0" text="Ingresos Brutos" />
+                  <TableColumn fx:id="colCostos" prefWidth="120.0" text="Costo Mercancía" />
+                  <TableColumn fx:id="colGanancias" prefWidth="120.0" text="Ganancia Neta" />
+                  <TableColumn fx:id="colMargen" prefWidth="100.0" text="Margen %" />
+               </columns>
+            </TableView>
+         </children>
+      </VBox>
+   </children>
+</VBox>

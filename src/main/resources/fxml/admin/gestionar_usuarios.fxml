@@ -1,0 +1,65 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.*?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.text.*?>
+
+<VBox xmlns="http://javafx.com/javafx/17.0.12" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.pos.puntoventaocr.controllers.GestionarUsuariosController">
+   <children>
+      <!-- Título -->
+      <HBox alignment="CENTER_LEFT" style="-fx-background-color: #a94fff;">
+         <children>
+            <Label style="-fx-font-size: 20px; -fx-font-weight: bold;" text="Gestión de Usuarios" textFill="WHITE">
+               <font>
+                  <Font name="System Bold Italic" size="13.0" />
+               </font>
+               <HBox.margin>
+                  <Insets left="12.0" top="15.0" />
+               </HBox.margin></Label>
+         </children>
+      </HBox>
+
+      <!-- Barra de herramientas -->
+      <ToolBar style="-fx-background-color: #a545ff;">
+         <items>
+            <Button fx:id="btnNuevo" onAction="#nuevoUsuario" style="-fx-background-color: #8812ff; -fx-text-fill: white;" text="Nuevo Usuario" />
+            <Button fx:id="btnEditar" disable="true" onAction="#editarUsuario" style="-fx-background-color: #007bff; -fx-text-fill: white;" text="Editar" />
+            <Button fx:id="btnEliminar" disable="true" onAction="#eliminarUsuario" style="-fx-background-color: #dc3545; -fx-text-fill: white;" text="Eliminar" />
+            <Button fx:id="btnResetPassword" disable="true" onAction="#resetearPassword" style="-fx-background-color: #f1e3ff;" text="Reset Password" textFill="#220065" />
+            <Button fx:id="btnActualizar" onAction="#actualizarLista" style="-fx-background-color: #f1e3ff;" text="Actualizar" textFill="#220065" />
+         </items>
+      </ToolBar>
+
+      <!-- Lista de usuarios -->
+      <TableView fx:id="tablaUsuarios" VBox.vgrow="ALWAYS">
+         <columns>
+            <TableColumn fx:id="colId" prefWidth="80.0" text="ID" />
+            <TableColumn fx:id="colNombre" prefWidth="150.0" text="Nombre" />
+            <TableColumn fx:id="colApellido" prefWidth="150.0" text="Apellido" />
+            <TableColumn fx:id="colUsuario" prefWidth="120.0" text="Usuario" />
+            <TableColumn fx:id="colEmail" prefWidth="200.0" text="Email" />
+            <TableColumn fx:id="colRol" prefWidth="100.0" text="Rol" />
+            <TableColumn fx:id="colEstado" prefWidth="100.0" text="Estado" />
+            <TableColumn fx:id="colUltimoAcceso" prefWidth="150.0" text="Último Acceso" />
+         </columns>
+      </TableView>
+
+      <!-- Barra de estado -->
+      <ToolBar style="-fx-background-color: #a94fff;">
+         <items>
+            <Label fx:id="lblTotalUsuarios" text="Total usuarios: 0" textFill="WHITE">
+               <font>
+                  <Font name="System Bold Italic" size="13.0" />
+               </font></Label>
+            <Label fx:id="lblUsuariosActivos" text="Activos: 0" textFill="WHITE">
+               <padding>
+                  <Insets left="20.0" />
+               </padding>
+               <font>
+                  <Font name="System Bold Italic" size="13.0" />
+               </font></Label>
+         </items>
+      </ToolBar>
+   </children>
+</VBox>

@@ -1,0 +1,249 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.*?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.text.*?>
+
+<VBox prefHeight="702.0" prefWidth="1008.0" xmlns="http://javafx.com/javafx/17.0.12" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.pos.puntoventaocr.controllers.NuevaVentaController">
+   <children>
+      <!-- Título -->
+      <HBox alignment="CENTER_LEFT" prefHeight="60.0" style="-fx-background-color: #a94fff; -fx-padding: 15;">
+         <children>
+            <Label text="Nueva Venta" textFill="WHITE">
+               <font>
+                  <Font name="System Bold" size="20.0" />
+               </font></Label>
+            <Region HBox.hgrow="ALWAYS" />
+            <Label fx:id="lblNumeroVenta" text="Venta #: [Número]" textFill="WHITE">
+               <font>
+                  <Font name="System Bold Italic" size="16.0" />
+               </font></Label>
+         </children>
+      </HBox>
+
+      <!-- Contenido principal -->
+      <SplitPane dividerPositions="0.65" prefHeight="580.0" style="-fx-background-color: #220065;" VBox.vgrow="ALWAYS">
+         <items>
+            <!-- Panel izquierdo: Productos y carrito -->
+            <VBox spacing="10.0" style="-fx-padding: 10; -fx-background-color: #a94fff;">
+               <children>
+                  <!-- Búsqueda de productos -->
+                  <VBox spacing="5.0">
+                     <children>
+                        <Label style="-fx-font-weight: bold;" text="Buscar Producto" textFill="WHITE" />
+                        <HBox spacing="10.0">
+                           <children>
+                              <TextField fx:id="txtBuscarProducto" prefHeight="30.0" prefWidth="350.0" promptText="Código de barras, nombre o código interno..." />
+                              <Button fx:id="btnBuscarProducto" onAction="#buscarProducto" prefHeight="30.0" style="-fx-background-color: #3e009a;" text="Buscar" textFill="WHITE">
+                                 <font>
+                                    <Font name="System Bold" size="13.0" />
+                                 </font></Button>
+                              <Button fx:id="btnEscanearCodigo" onAction="#escanearCodigo" prefHeight="30.0" style="-fx-background-color: #3e009a;" text="Escáner" textFill="WHITE">
+                                 <font>
+                                    <Font name="System Bold" size="13.0" />
+                                 </font></Button>
+                           </children>
+                        </HBox>
+                     </children>
+                  </VBox>
+
+                  <!-- Lista de productos encontrados -->
+                  <VBox spacing="5.0">
+                     <children>
+                        <Label style="-fx-font-weight: bold;" text="Productos Disponibles" textFill="WHITE" />
+                        <TableView fx:id="tablaProductosDisponibles" prefHeight="180.0" style="-fx-background-color: white; -fx-border-color: #220065;">
+                           <columns>
+                              <TableColumn fx:id="colCodigoDisponible" prefWidth="120.0" text="Código" />
+                              <TableColumn fx:id="colNombreDisponible" prefWidth="250.0" text="Nombre" />
+                              <TableColumn fx:id="colPrecioDisponible" prefWidth="100.0" text="Precio" />
+                              <TableColumn fx:id="colStockDisponible" prefWidth="80.0" text="Stock" />
+                              <TableColumn fx:id="colAccionDisponible" prefWidth="80.0" text="Acción" />
+                           </columns>
+                        </TableView>
+                     </children>
+                  </VBox>
+
+                  <!-- Carrito de compras -->
+                  <VBox spacing="5.0" VBox.vgrow="ALWAYS">
+                     <children>
+                        <HBox alignment="CENTER_LEFT" spacing="10.0">
+                           <children>
+                              <Label style="-fx-font-weight: bold;" text="Carrito de Compras" textFill="WHITE" />
+                              <Region HBox.hgrow="ALWAYS" />
+                              <Button fx:id="btnLimpiarCarrito" onAction="#limpiarCarrito" style="-fx-background-color: #dc3545; -fx-text-fill: white;" text="Limpiar Carrito">
+                                 <font>
+                                    <Font name="System Bold" size="13.0" />
+                                 </font></Button>
+                           </children>
+                        </HBox>
+
+                        <TableView fx:id="tablaCarrito" minHeight="250.0" style="-fx-border-color: #220065;" VBox.vgrow="ALWAYS">
+                           <columns>
+                              <TableColumn fx:id="colCodigoCarrito" prefWidth="100.0" text="Código" />
+                              <TableColumn fx:id="colNombreCarrito" prefWidth="200.0" text="Producto" />
+                              <TableColumn fx:id="colCantidadCarrito" prefWidth="80.0" text="Cantidad" />
+                              <TableColumn fx:id="colPrecioCarrito" prefWidth="100.0" text="Precio" />
+                              <TableColumn fx:id="colSubtotalCarrito" prefWidth="120.0" text="Subtotal" />
+                              <TableColumn fx:id="colAccionesCarrito" prefWidth="80.0" text="Acciones" />
+                           </columns>
+                        </TableView>
+                     </children>
+                  </VBox>
+               </children>
+            </VBox>
+
+            <!-- Panel derecho: Resumen y pago -->
+            <ScrollPane fitToWidth="true" prefWidth="350.0" style="-fx-background-color: #220065;">
+               <content>
+                  <VBox prefHeight="602.0" spacing="15.0" style="-fx-background-color: #a94fff; -fx-padding: 20;">
+                     <children>
+                        <!-- Resumen de la venta -->
+                        <VBox spacing="10.0">
+                           <children>
+                              <Label style="-fx-font-weight: bold; -fx-font-size: 14px;" text="Resumen de Venta" textFill="#220065" />
+
+                              <GridPane hgap="10.0" vgap="8.0">
+                                 <columnConstraints>
+                                    <ColumnConstraints hgrow="NEVER" minWidth="100.0" />
+                                    <ColumnConstraints hgrow="ALWAYS" />
+                                 </columnConstraints>
+
+                                 <children>
+                                    <Label text="Artículos:" textFill="WHITE" GridPane.columnIndex="0" GridPane.rowIndex="0">
+                                       <font>
+                                          <Font name="System Bold" size="13.0" />
+                                       </font></Label>
+                                    <Label fx:id="lblCantidadArticulos" style="-fx-font-weight: bold;" text="0" textFill="WHITE" GridPane.columnIndex="1" GridPane.rowIndex="0">
+                                       <font>
+                                          <Font name="System Bold" size="13.0" />
+                                       </font></Label>
+
+                                    <Label text="Subtotal:" textFill="WHITE" GridPane.columnIndex="0" GridPane.rowIndex="1">
+                                       <font>
+                                          <Font name="System Bold" size="13.0" />
+                                       </font></Label>
+                                    <Label fx:id="lblSubtotal" style="-fx-font-weight: bold;" text="0.00" textFill="WHITE" GridPane.columnIndex="1" GridPane.rowIndex="1" />
+
+                                    <Label text="IVA (16%):" textFill="WHITE" GridPane.columnIndex="0" GridPane.rowIndex="2">
+                                       <font>
+                                          <Font name="System Bold" size="13.0" />
+                                       </font></Label>
+                                    <Label fx:id="lblIVA" style="-fx-font-weight: bold;" text="0.00" textFill="WHITE" GridPane.columnIndex="1" GridPane.rowIndex="2" />
+
+                                    <Separator GridPane.columnIndex="0" GridPane.columnSpan="2" GridPane.rowIndex="3" />
+
+                                    <Label style="-fx-font-size: 16px; -fx-font-weight: bold;" text="TOTAL:" textFill="#220065" GridPane.columnIndex="0" GridPane.rowIndex="4" />
+                                    <Label fx:id="lblTotal" style="-fx-font-size: 20px; -fx-font-weight: bold; -fx-text-fill: #220065;" text="0.00" GridPane.columnIndex="1" GridPane.rowIndex="4" />
+                                 </children>
+                                 <rowConstraints>
+                                    <RowConstraints />
+                                    <RowConstraints />
+                                    <RowConstraints />
+                                    <RowConstraints />
+                                    <RowConstraints />
+                                 </rowConstraints>
+                              </GridPane>
+                           </children>
+                        </VBox>
+
+                        <Separator />
+
+                        <!-- Método de pago -->
+                        <VBox spacing="10.0">
+                           <children>
+                              <Label style="-fx-font-weight: bold; -fx-font-size: 14px;" text="Método de Pago" textFill="#220065" />
+
+                              <VBox spacing="8.0">
+                                 <children>
+                                    <RadioButton fx:id="rbEfectivo" selected="true" text="Efectivo" textFill="WHITE">
+                                       <toggleGroup>
+                                          <ToggleGroup fx:id="grupoMetodoPago" />
+                                       </toggleGroup>
+                                       <font>
+                                          <Font name="System Italic" size="13.0" />
+                                       </font>
+                                    </RadioButton>
+                                    <RadioButton fx:id="rbTarjeta" text="Tarjeta" textFill="WHITE" toggleGroup="$grupoMetodoPago">
+                                       <font>
+                                          <Font name="System Italic" size="13.0" />
+                                       </font></RadioButton>
+                                    <RadioButton fx:id="rbTransferencia" text="Transferencia" textFill="WHITE" toggleGroup="$grupoMetodoPago">
+                                       <font>
+                                          <Font name="System Italic" size="13.0" />
+                                       </font></RadioButton>
+                                 </children>
+                              </VBox>
+
+                              <!-- Panel de efectivo -->
+                              <VBox fx:id="panelEfectivo" spacing="5.0">
+                                 <children>
+                                    <Label text="Pago con efectivo:" textFill="WHITE">
+                                       <font>
+                                          <Font name="System Italic" size="13.0" />
+                                       </font></Label>
+                                    <TextField fx:id="txtPagoEfectivo" promptText="Cantidad recibida..." />
+                                    <Label fx:id="lblCambio" style="-fx-font-weight: bold;" text="Cambio: 0.00" textFill="WHITE" />
+                                 </children>
+                              </VBox>
+
+                              <!-- Panel de transferencia -->
+                              <VBox fx:id="panelTransferencia" managed="false" spacing="5.0" visible="false">
+                                 <children>
+                                    <Label text="Se abrirá el módulo OCR para validar" textFill="WHITE" />
+                                    <Label text="el comprobante de transferencia automáticamente." textFill="WHITE" />
+                                    <Button fx:id="btnValidarTransferencia" onAction="#abrirModuloOCR" style="-fx-background-color: #3e009a;" text="Validar Comprobante con OCR" textFill="WHITE">
+                                       <font>
+                                          <Font name="System Bold" size="13.0" />
+                                       </font></Button>
+                                 </children>
+                              </VBox>
+                           </children>
+                        </VBox>
+
+                        <Separator />
+
+                        <!-- Acciones de venta -->
+                        <VBox spacing="15.0">
+                           <children>
+                              <Button fx:id="btnProcesarVenta" disable="true" maxWidth="Infinity" onAction="#procesarVenta" style="-fx-background-color: #3e009a; -fx-text-fill: white; -fx-font-size: 16px; -fx-font-weight: bold; -fx-padding: 15;" text="PROCESAR VENTA" />
+
+                              <!-- Eliminar el HBox que contenía btnGuardarPendiente y cambiar por un solo botón -->
+                              <Button fx:id="btnCancelarVenta" cancelButton="true" maxWidth="Infinity" onAction="#cancelarVenta" style="-fx-background-color: #6c757d; -fx-text-fill: white;" text="Cancelar Venta" />
+
+                              <Button fx:id="btnImprimirTicket" maxWidth="Infinity" onAction="#imprimirTicket" text="Imprimir Ticket" visible="false" />
+                           </children>
+                        </VBox>
+                     </children>
+                  </VBox>
+               </content>
+            </ScrollPane>
+         </items>
+      </SplitPane>
+
+      <!-- Barra de estado -->
+      <ToolBar prefHeight="40.0" style="-fx-background-color: #a94fff;">
+         <items>
+            <Label fx:id="lblEstadoVenta" text="Listo para nueva venta" textFill="WHITE">
+               <font>
+                  <Font name="System Bold Italic" size="13.0" />
+               </font></Label>
+            <Label fx:id="lblUsuarioVendedor" text="Vendedor: [Usuario]" textFill="WHITE">
+               <opaqueInsets>
+                  <Insets />
+               </opaqueInsets>
+               <padding>
+                  <Insets left="20.0" />
+               </padding>
+               <font>
+                  <Font name="System Bold Italic" size="13.0" />
+               </font></Label>
+            <Region HBox.hgrow="ALWAYS" />
+            <Label fx:id="lblFechaHoraVenta" text="[Fecha y Hora]" textFill="WHITE">
+               <font>
+                  <Font name="System Bold Italic" size="13.0" />
+               </font></Label>
+         </items>
+      </ToolBar>
+   </children>
+</VBox>

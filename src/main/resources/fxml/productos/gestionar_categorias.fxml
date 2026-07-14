@@ -1,0 +1,60 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.*?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.text.*?>
+
+<VBox xmlns="http://javafx.com/javafx/17.0.12" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.pos.puntoventaocr.controllers.GestionarCategoriasController">
+   <children>
+      <!-- Título -->
+      <HBox alignment="CENTER_LEFT" style="-fx-background-color: #a94fff;">
+         <children>
+            <Label style="-fx-font-size: 20px; -fx-font-weight: bold;" text="Gestión de Categorías" textFill="WHITE">
+               <padding>
+                  <Insets left="15.0" top="10.0" />
+               </padding></Label>
+         </children>
+      </HBox>
+
+      <!-- Barra de herramientas -->
+      <ToolBar style="-fx-background-color: #a545ff;">
+         <items>
+            <Button fx:id="btnNueva" onAction="#nuevaCategoria" style="-fx-background-color: #8812ff; -fx-text-fill: white;" text="Nueva Categoría" />
+            <Button fx:id="btnEditar" disable="true" onAction="#editarCategoria" style="-fx-background-color: #007bff; -fx-text-fill: white;" text="Editar" />
+            <Button fx:id="btnEliminar" disable="true" onAction="#eliminarCategoria" style="-fx-background-color: #dc3545; -fx-text-fill: white;" text="Eliminar" />
+            <Button fx:id="btnActivar" disable="true" onAction="#activarDesactivarCategoria" style="-fx-background-color: #ffc107; -fx-text-fill: black;" text="Activar" />
+            <Button fx:id="btnActualizar" onAction="#actualizarTabla" style="-fx-background-color: #f1e3ff;" text="Actualizar" textFill="#220088" />
+            <CheckBox fx:id="chkMostrarInactivas" text="Mostrar Inactivas" textFill="WHITE">
+               <font>
+                  <Font name="System Bold Italic" size="13.0" />
+               </font></CheckBox>
+         </items>
+         <VBox.margin>
+            <Insets />
+         </VBox.margin>
+      </ToolBar>
+
+      <!-- Lista de categorías -->
+      <TableView fx:id="tablaCategorias" VBox.vgrow="ALWAYS">
+         <columns>
+            <TableColumn fx:id="colId" prefWidth="80.0" text="ID" />
+            <TableColumn fx:id="colNombre" prefWidth="200.0" text="Nombre" />
+            <TableColumn fx:id="colDescripcion" prefWidth="250.0" text="Descripción" />
+            <TableColumn fx:id="colProductos" prefWidth="100.0" text="Productos" />
+            <TableColumn fx:id="colEstado" prefWidth="100.0" text="Estado" />
+         </columns>
+      </TableView>
+
+      <!-- Barra de estado -->
+      <ToolBar style="-fx-background-color: #a94fff;">
+         <items>
+            <Label fx:id="lblTotalCategorias" text="Total categorías: 0" textFill="WHITE" />
+            <Label style="-fx-text-fill: #6c757d;" text="Doble clic en una fila para editar" textFill="WHITE">
+               <padding>
+                  <Insets left="10.0" />
+               </padding></Label>
+         </items>
+      </ToolBar>
+   </children>
+</VBox>
